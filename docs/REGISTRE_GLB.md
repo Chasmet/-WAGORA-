@@ -1,5 +1,5 @@
 # Catalogue GLB prévisionnel — WAGORA
-Tous les assets restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
+Les deux premiers modèles animés (Kovi et Nim) ont été produits et importés dans Godot 4.8 ; les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
@@ -21,4 +21,13 @@ P0 : Kovi, Nim, Sillage, rails droits/courbes/pentes/jonctions, gare, pièces de
 
 
 ## Extension cinématiques et Conseil (v0.2)
-Kovi : pangolin fantastique (50–55 cm), concept validé : écailles jade bordées de cuivre, ventre crème, petites oreilles, museau, yeux, queue articulée et pattes, pose assise et socket du wagon adaptés. Évaluer une roulade en boule et la protection naturelle. Nim : créature astrale lumineuse organique flottante validée, pas un robot ; corps violet/indigo, trois antennes lumineuses, deux ailerons, trois queues de lumière, rig et émission lumineuse. Luméoles : ancien concept de Nim à pétales conservé pour la faune. Le modèle final reste à produire. Mara : Orvin plus âgée, silhouette propre. Cinq humains originaux : cinq visages distincts (Veyran, Dorian Vale, Sareth, Odran, Malken), poses assises, se lever, gestes de rage, expressions, visèmes, regards. 8 éléments de la station Élytron : extérieur, baie incurvée, salle circulaire, table du Conseil, siège, écran holographique fictif, consoles, porte/couloir modulaires ; Terre en arrière-plan par environnement 3D/texture originale. Aucun nouveau GLB créé.
+Kovi : pangolin fantastique (50–55 cm), concept validé : écailles jade bordées de cuivre, ventre crème, petites oreilles, museau, yeux, queue articulée et pattes, pose assise et socket du wagon adaptés. Évaluer une roulade en boule et la protection naturelle. Nim : créature astrale lumineuse organique flottante validée, pas un robot ; corps violet/indigo, trois antennes lumineuses, deux ailerons, trois queues de lumière, rig et émission lumineuse. Luméoles : ancien concept de Nim à pétales conservé pour la faune. Les premiers GLB animés sont réalisés, leur fidélité visuelle et leur performance mobile restent à valider. Mara : Orvin plus âgée, silhouette propre. Cinq humains originaux : cinq visages distincts (Veyran, Dorian Vale, Sareth, Odran, Malken), poses assises, se lever, gestes de rage, expressions, visèmes, regards. 8 éléments de la station Élytron : extérieur, baie incurvée, salle circulaire, table du Conseil, siège, écran holographique fictif, consoles, porte/couloir modulaires ; Terre en arrière-plan par environnement 3D/texture originale. Les autres modèles de cette extension restent à produire.
+
+
+## Production P0 — 26 décembre 2026
+| Modèle | Fichier | Os | Clips | Triangles | Taille | État |
+|---|---|---:|---:|---:|---:|---|
+| Kovi | `assets/glb/characters/WAGORA-Kovi-animated.glb` | 24 | 16 | 119708 | 5 585 704 octets | import et lecture des clips Godot 4.8 testés |
+| Nim | `assets/glb/creatures/WAGORA-Nim-animated.glb` | 12 | 16 | 47132 | 2 331 908 octets | import et lecture des clips Godot 4.8 testés |
+
+Modèles procéduraux originaux créés avec Blender 4.3.2, par sculpture/maillage paramétrique, armature, skinning, matériaux et textures incorporés. Interprétation stylisée des concepts ; modèles non identiques au rendu IA. IA autonome, logique d'attaque, effets lumineux du jeu, collisions et adaptation Android à intégrer. LOD supplémentaire recommandé pour le mobile. Benchmarks Android et validation artistique encore à réaliser. Voir `docs/GLB_P0.md`.

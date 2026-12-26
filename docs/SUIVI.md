@@ -3,7 +3,7 @@
 - Titre officiel retenu : WAGORA — Au-delà de l'horizon.
 - Dépôt : Chasmet/-WAGORA-. Interface portrait à deux zones, comme principe de VELUMI ; DA et modèle de commande originaux.
 - Bible narrative, 10 chapitres (50 séquences principales, 40 activités annexes, 680 minutes visées), gameplay, registre GLB : rédigés.
-- Cible Godot Android, offline, rendu 3D. Aucune scène, aucun modèle GLB, aucun code jouable, aucune signature ou compilation réalisée.
+- Cible Godot Android, offline, rendu 3D. Deux modèles GLB animés Kovi et Nim produits à la dernière étape (P0) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
 - Dossier de signature : garder le matériel de signature réel dans un stockage privé sécurisé, jamais dans le dépôt Git, ni dans les notes ordinaires ; ne pas lire ou copier les clés d'autres jeux. Seules procédures/métadonnées non secrètes peuvent être documentées.
 - Décisions proposées par l'assistant : Kovi (petite créature fantastique), Nim, Arvélia située sur la Terre future, réseau des Voies, 10 chapitres et durées, progression par capacités, ratio conduite/exploration et interfaces, cibles GLB (165 estimés). Révision possible.
 - Dates, durées et volumes sont des objectifs. Plan de production : 1) concept art Kovi, Nim, Sillage, environnements et maquettes d'interface ; 2) lot GLB P0 ; 3) prototype Godot conduite, branches, frein, jeu 9:16 ; 4) verticale chapitre 1, tests Android ; 5) extension chapitres par lots avec QA ; 6) voix, son original et localisation ; 7) tests, signature sécurisée, APK privé, puis publication si autorisée.
@@ -20,3 +20,7 @@ Le créateur a validé le visuel de Kovi en petit pangolin fantastique, portant 
 
 ### Révision artistique et IA v0.4
 Le créateur valide Nim version astrale (indigo/violet, trois antennes lumineuses, trois queues et ventre doré). L'ancien concept végétal est conservé en tant que créature de la faune, nom provisoire Luméoles. Nim doit être autonome : voler dehors à côté, devant, derrière ; rentrer et sortir du wagon ; explorer ; défendre parfois Kovi, sans suivre un trajet figé ni prendre le contrôle du joueur. Conception d'une faune vivante, alliée, neutre et hostile, avec comportements par espèce. Concept du duo Kovi + Sillage et Nim à l'extérieur demandé. 8 nouvelles espèces de faune planifiées dont l'ancien concept, inventaire GLB estimé 173, à ajuster aux tests. Aucun GLB, animation ni IA implémenté.
+
+
+### Production GLB P0 — 26/12/2026
+Création des deux modèles originaux dans Blender (sans le Modéliseur du téléphone), avec 16 clips chacun, skinning et textures incorporées. Test d'import Godot 4.8 et lecture de chaque clip réussis. Kovi 24 os, Nim 12 os. Fichiers dans assets/glb/characters et assets/glb/creatures. Le rendu est une interprétation stylisée des images validées ; le test Android, l'intégration des états de gameplay et des IA, la validation artistique et les cinématiques restent à faire. Source paramétrique `tools/build_characters.py` et test `qa/glb/test.gd`.
