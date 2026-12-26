@@ -3,7 +3,7 @@
 Jeu d’aventure 3D original de Sync 30 Numérique pour Android (portrait 9:16). Le wagon explorable et personnalisable est le cœur du jeu. L’écran de jeu est séparé du panneau des commandes, selon le principe validé pour VELUMI.
 
 ## État
-Préproduction narrative et technique — 26 décembre 2026. Trois GLB originaux animés Kovi, Nim et Sillage sont disponibles et importés/testés sous Godot 4.8 ; aucun jeu jouable, APK, AAB ni clé de signature n’est encore produit dans ce dépôt.
+Préproduction narrative et technique — 26 décembre 2026. Trois GLB originaux animés Kovi, Nim et Sillage sont disponibles et importés/testés sous Godot 4.8 ; une scène de démonstration isolée de l'aura de Nim est disponible ; aucun jeu complet jouable, APK, AAB ni clé de signature n’est encore produit dans ce dépôt.
 
 ## Navigation
 - `docs/BIBLE_NARRATIVE.md` : univers, personnages, campagne et fins (spoilers).
@@ -14,6 +14,7 @@ Préproduction narrative et technique — 26 décembre 2026. Trois GLB originaux
 - `docs/SUIVI.md` : état et prochaines étapes.
 - `docs/GLB_P0.md` : rapport des premiers GLB animés.
 - `docs/COMPAGNON_FAUNE.md` : comportement autonome de Nim et faune.
+- `assets/effects/nim/` : aura lumineuse animée, scène Nim et shaders ; `qa/nim_aura/` : démonstration et recette.
 - `assets/glb/` : modèles originaux (Kovi, Nim et Sillage + futurs assets) ; `assets/audio/`, `assets/textures/`, `assets/ui/`.
 - `game/` : futur projet Godot ; `qa/` : tests et critères de recette.
 - `release/signature/` : documentation publique de signature uniquement. Jamais de clés ou mots de passe dans le dépôt.

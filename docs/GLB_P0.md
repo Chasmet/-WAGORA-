@@ -23,3 +23,7 @@ SHA-256 : `7cb75821c4df45399ae5b386161d3249a0ac914e65d6d14dde72ef7f18e05e39`.
 Clips : Sillage_Idle, Sillage_Roll_Slow, Sillage_Roll_Cruise, Sillage_Roll_Fast, Sillage_Accelerate, Sillage_Brake, Sillage_Suspension_Bump, Sillage_Lean_Left, Sillage_Lean_Right, Sillage_Jump, Sillage_Land, Sillage_Control_Left, Sillage_Control_Right, Sillage_Handbrake, Sillage_Lamp_Adjust.
 
 Reproduction : `WAGORA_OUTPUT_DIR=./exports blender -b --python tools/build_sillage.py`. Recette : copier le GLB dans `qa/glb_sillage/`, puis importer et exécuter `test.gd` comme ci-dessus. Les rails de l'aperçu studio ne font pas partie du GLB.
+
+
+## Aura astrale — module natif, sans changement du GLB
+Module Godot natif d'aura astrale livré dans `assets/effects/nim/` : halo additif violet-or, 8/20/32 particules en orbite via MultiMesh, OmniLight3D à intensité et portée animées, respiration lente et onde d'impulsion. `NimLuminous.tscn` instancie le GLB original, attache l'aura à l'os body et associe les clips aux six états : normal, guide, vol, alerte, défense et repos. Ombres désactivées par défaut, réduction des mouvements et lumière réelle désactivable. Test headless Godot 4.8 réussi (squelette, positions CPU envoyées au MultiMesh, énergie/portée, états, impulsions, qualité et indépendance des instances). Le rendu réel des pixels, les performances Android et l'intégration IA/physique/combats/niveaux restent à vérifier. Valeurs proposées : portée 1,15 à 3,35 m, impulsion 1,10 s. Démonstration isolée et procédure dans `qa/nim_aura/`.

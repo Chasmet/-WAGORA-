@@ -1,5 +1,5 @@
 # WAGORA — Nim et faune vivante
-Version 0.4, 26 décembre 2026. Cahier de conception, aucun système de jeu implémenté.
+Version 0.4, 26 décembre 2026. Cahier de conception ; module visuel d'aura prototypé, IA et systèmes de jeu à implémenter.
 
 ## Comportement indépendant de Nim, validé
 Nim astral est un partenaire autonome de la taille d'une paume, et non un équipement fixe. Il reste pertinent sans monopoliser les commandes.
@@ -41,3 +41,7 @@ Chaque espèce possède un cycle repos, recherche de nourriture, déplacement, o
 - Défense occasionnelle uniquement face à un danger ; cooldown, ne jamais achever une mission, ne pas bloquer les commandes.
 - Faune : routines diverses, réactions au terrain, évitement du wagon, liens amicaux/hostiles cohérents ; performances mesurées Android.
 - Skip cinématique, sauvegarde et reprise : état narratif stable, companion restaure comportement autonome.
+
+
+## Module lumineux réalisé — 26/12/2026
+Module Godot natif d'aura astrale livré dans `assets/effects/nim/` : halo additif violet-or, 8/20/32 particules en orbite via MultiMesh, OmniLight3D à intensité et portée animées, respiration lente et onde d'impulsion. `NimLuminous.tscn` instancie le GLB original, attache l'aura à l'os body et associe les clips aux six états : normal, guide, vol, alerte, défense et repos. Ombres désactivées par défaut, réduction des mouvements et lumière réelle désactivable. Test headless Godot 4.8 réussi (squelette, positions CPU envoyées au MultiMesh, énergie/portée, états, impulsions, qualité et indépendance des instances). Le rendu réel des pixels, les performances Android et l'intégration IA/physique/combats/niveaux restent à vérifier. Valeurs proposées : portée 1,15 à 3,35 m, impulsion 1,10 s. Démonstration isolée et procédure dans `qa/nim_aura/`.
