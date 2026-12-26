@@ -3,7 +3,7 @@
 - Titre officiel retenu : WAGORA — Au-delà de l'horizon.
 - Dépôt : Chasmet/-WAGORA-. Interface portrait à deux zones, comme principe de VELUMI ; DA et modèle de commande originaux.
 - Bible narrative, 10 chapitres (50 séquences principales, 40 activités annexes, 680 minutes visées), gameplay, registre GLB : rédigés.
-- Cible Godot Android, offline, rendu 3D. Deux modèles GLB animés Kovi et Nim produits à la dernière étape (P0) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
+- Cible Godot Android, offline, rendu 3D. Trois modèles GLB animés Kovi, Nim et Sillage produits à la dernière étape (P0) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
 - Dossier de signature : garder le matériel de signature réel dans un stockage privé sécurisé, jamais dans le dépôt Git, ni dans les notes ordinaires ; ne pas lire ou copier les clés d'autres jeux. Seules procédures/métadonnées non secrètes peuvent être documentées.
 - Décisions proposées par l'assistant : Kovi (petite créature fantastique), Nim, Arvélia située sur la Terre future, réseau des Voies, 10 chapitres et durées, progression par capacités, ratio conduite/exploration et interfaces, cibles GLB (165 estimés). Révision possible.
 - Dates, durées et volumes sont des objectifs. Plan de production : 1) concept art Kovi, Nim, Sillage, environnements et maquettes d'interface ; 2) lot GLB P0 ; 3) prototype Godot conduite, branches, frein, jeu 9:16 ; 4) verticale chapitre 1, tests Android ; 5) extension chapitres par lots avec QA ; 6) voix, son original et localisation ; 7) tests, signature sécurisée, APK privé, puis publication si autorisée.
@@ -24,3 +24,8 @@ Le créateur valide Nim version astrale (indigo/violet, trois antennes lumineuse
 
 ### Production GLB P0 — 26/12/2026
 Création des deux modèles originaux dans Blender (sans le Modéliseur du téléphone), avec 16 clips chacun, skinning et textures incorporées. Test d'import Godot 4.8 et lecture de chaque clip réussis. Kovi 24 os, Nim 12 os. Fichiers dans assets/glb/characters et assets/glb/creatures. Le rendu est une interprétation stylisée des images validées ; le test Android, l'intégration des états de gameplay et des IA, la validation artistique et les cinématiques restent à faire. Source paramétrique `tools/build_characters.py` et test `qa/glb/test.gd`.
+
+
+### Production du Sillage — 26/12/2026
+Le Sillage possède 23 os, dont 4 roues, 2 essieux, 4 ressorts, commandes, frein, phare et 6 sockets (Kovi, Nim, caméra, phare, attelages avant/arrière). Le GLB de 6 440 004 octets comporte 122 788 triangles et 15 clips. Test Godot 4.8 headless : import, lecture des 15 clips, poses finies, sockets et rotation de roue vérifiés. La physique, les collisions, le positionnement de Kovi/Nim dans le wagon, la synchronisation avec les rails, les LOD et la performance Android restent à réaliser. Le modèle est une interprétation stylisée du concept approuvé.
+Prochain lot proposé : rails droits, courbes, pentes, aiguillages et prototype de conduite.

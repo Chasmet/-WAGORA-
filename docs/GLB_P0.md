@@ -13,3 +13,13 @@ Nim : Idle_Hover, Curious, Fly_Forward, Fly_Fast, Fly_Left, Fly_Right, Fly_Backw
 Le test de recette headless instancie les scènes importées, vérifie un Skeleton3D, un AnimationPlayer, 16 animations par modèle et lit chaque clip à 37% de sa durée, contrôle des poses finies. Il ne valide pas les performances sur un téléphone, ni toutes les poses visuelles, ni l'IA et la physique. Les animations sont originales, esquissées par keyframes sur armature ; intégration dans une AnimationTree, boucles, root motion/placement du wagon, dégâts et effets visuels en code restent à réaliser. Les clips d'entrée/sortie sont des animations libres à synchroniser avec les sockets physiques du futur wagon. Ces modèles sont une interprétation 3D stylisée des concepts, non une reconstruction exacte. Ajouter LOD et adapter les budgets aux mesures Android. Les textures PBR et la lumière de Nim sont incorporées (bloom du moteur à régler).
 
 Source `tools/build_characters.py`, reproductible avec Blender 4.3.2 et NumPy intégré. Exécuter `WAGORA_OUTPUT_DIR=./exports blender -b --python tools/build_characters.py -- Kovi Nim`. Pour la recette, copier les deux GLB dans `qa/glb/` (avec project.godot et test.gd), puis `godot --headless --path qa/glb --editor --import --quit` et `godot --headless --path qa/glb --script res://test.gd`.
+
+## Sillage — 26 décembre 2026
+
+Le Sillage possède 23 os, dont 4 roues, 2 essieux, 4 ressorts, commandes, frein, phare et 6 sockets (Kovi, Nim, caméra, phare, attelages avant/arrière). Le GLB de 6 440 004 octets comporte 122 788 triangles et 15 clips. Test Godot 4.8 headless : import, lecture des 15 clips, poses finies, sockets et rotation de roue vérifiés. La physique, les collisions, le positionnement de Kovi/Nim dans le wagon, la synchronisation avec les rails, les LOD et la performance Android restent à réaliser. Le modèle est une interprétation stylisée du concept approuvé.
+
+SHA-256 : `7cb75821c4df45399ae5b386161d3249a0ac914e65d6d14dde72ef7f18e05e39`.
+
+Clips : Sillage_Idle, Sillage_Roll_Slow, Sillage_Roll_Cruise, Sillage_Roll_Fast, Sillage_Accelerate, Sillage_Brake, Sillage_Suspension_Bump, Sillage_Lean_Left, Sillage_Lean_Right, Sillage_Jump, Sillage_Land, Sillage_Control_Left, Sillage_Control_Right, Sillage_Handbrake, Sillage_Lamp_Adjust.
+
+Reproduction : `WAGORA_OUTPUT_DIR=./exports blender -b --python tools/build_sillage.py`. Recette : copier le GLB dans `qa/glb_sillage/`, puis importer et exécuter `test.gd` comme ci-dessus. Les rails de l'aperçu studio ne font pas partie du GLB.

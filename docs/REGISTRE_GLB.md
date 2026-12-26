@@ -1,5 +1,5 @@
 # Catalogue GLB prévisionnel — WAGORA
-Les deux premiers modèles animés (Kovi et Nim) ont été produits et importés dans Godot 4.8 ; les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
+Les trois premiers modèles animés (Kovi, Nim et Sillage) ont été produits et importés dans Godot 4.8 ; les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
@@ -31,3 +31,9 @@ Kovi : pangolin fantastique (50–55 cm), concept validé : écailles jade bord�
 | Nim | `assets/glb/creatures/WAGORA-Nim-animated.glb` | 12 | 16 | 47132 | 2 331 908 octets | import et lecture des clips Godot 4.8 testés |
 
 Modèles procéduraux originaux créés avec Blender 4.3.2, par sculpture/maillage paramétrique, armature, skinning, matériaux et textures incorporés. Interprétation stylisée des concepts ; modèles non identiques au rendu IA. IA autonome, logique d'attaque, effets lumineux du jeu, collisions et adaptation Android à intégrer. LOD supplémentaire recommandé pour le mobile. Benchmarks Android et validation artistique encore à réaliser. Voir `docs/GLB_P0.md`.
+
+
+## Sillage — P0
+Le Sillage possède 23 os, dont 4 roues, 2 essieux, 4 ressorts, commandes, frein, phare et 6 sockets (Kovi, Nim, caméra, phare, attelages avant/arrière). Le GLB de 6 440 004 octets comporte 122 788 triangles et 15 clips. Test Godot 4.8 headless : import, lecture des 15 clips, poses finies, sockets et rotation de roue vérifiés. La physique, les collisions, le positionnement de Kovi/Nim dans le wagon, la synchronisation avec les rails, les LOD et la performance Android restent à réaliser. Le modèle est une interprétation stylisée du concept approuvé.
+
+Fichier : `assets/glb/wagons/WAGORA-Sillage-animated.glb`.
