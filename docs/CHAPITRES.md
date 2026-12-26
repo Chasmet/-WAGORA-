@@ -1,6 +1,6 @@
 # WAGORA — Campagne détaillée
 
-Version 0.2 — objectifs de production, non chronométrés. 10 chapitres, 50 séquences principales et 40 activités annexes distinctes. Les durées incluent dialogues, cinématiques, conduite, puzzles, exploration et récupération ; elles ne doivent pas être artificiellement allongées. Chaque séquence comporte plusieurs sous-objectifs et points de contrôle. Total campagne : 680 min (11 h 20). Activités annexes et revisites : objectif 14 à 16 h au total. À valider en playtests.
+Version 0.3 — objectifs de production, non chronométrés. 10 chapitres, 50 séquences principales et 40 activités annexes distinctes. Les durées incluent dialogues, cinématiques, conduite, puzzles, exploration et récupération ; elles ne doivent pas être artificiellement allongées. Chaque séquence comporte plusieurs sous-objectifs et points de contrôle. Total campagne : 680 min (11 h 20). Activités annexes et revisites : objectif 14 à 16 h au total. À valider en playtests.
 
 ## Chapitre 1 — Le Premier Sillage (55 min)
 
@@ -33,7 +33,7 @@ Version 0.2 — objectifs de production, non chronométrés. 10 chapitres, 50 s�
 1. Les voies englouties (10 min) — rails bas au milieu de l'eau, esquive de branches, repérer des animaux ; détour selon le niveau d'eau.
 2. Au creux des racines (12 min) — nettoyer une aiguille envahie, marcher sous les troncs, ouvrir une réserve de pièces.
 3. Les passerelles vivantes (12 min) — conduite sur voies suspendues, choix de raccourcis et ponts solides ; vent latéral modéré.
-4. Le convoi des herboristes (12 min) — escorte, ralentissements, détacher des débris avec l'outil de Nim.
+4. Le convoi des herboristes (12 min) — escorte, ralentissements, détacher des débris avec l'outil de Kovi, guidé par la lueur de Nim.
 5. Le Cerf de Brume (14 min) — créature apeurée bloque un passage ; suivre ses empreintes, sécuriser le franchissement plutôt que le vaincre. Relais rallumé.
 
 ### Quatre activités secondaires
@@ -118,7 +118,7 @@ Version 0.2 — objectifs de production, non chronométrés. 10 chapitres, 50 s�
 2. L'abri du col (14 min) — à pied, aider les habitants, préparer la route et les freins ; choix entre tunnel sûr et crête difficile.
 3. Les corniches du vent (14 min) — rafales, virages en épingle, équilibre via commandes gauche/droite.
 4. La descente de l'avalanche (14 min) — alertes visibles, embranchements et pauses sûres ; secourir un wagon bloqué.
-5. Le Veilleur du Sommet (16 min) — grand pont mobile dont les segments s'alignent avec des panneaux de vent ; synchroniser des stations. Nim retrouve la mémoire du contrôle distribué et reconnaît un ancien protocole appelé Renaissance.
+5. Le Veilleur du Sommet (16 min) — grand pont mobile dont les segments s'alignent avec des panneaux de vent ; synchroniser des stations. La sensibilité de Nim à la résonance réveille un souvenir du réseau distribué et un ancien protocole appelé Renaissance.
 
 ### Quatre activités secondaires
 - C06-S1 : Livrer des couvertures au refuge

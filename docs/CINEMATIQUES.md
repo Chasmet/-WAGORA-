@@ -1,12 +1,12 @@
 # WAGORA — Bible des cinématiques 3D natives
-Version 0.2 — 26 décembre 2026 ; storyboard et dialogues de travail. Aucune animation 3D ou piste audio rendue à ce stade.
+Version 0.3 — 26 décembre 2026 ; storyboard et dialogues de travail. Aucune animation 3D ou piste audio rendue à ce stade.
 
 22 scènes : 10 introductions + 10 fins de chapitre + épilogue + scène ultime du Conseil des Cinq. Durée prévisionnelle cumulée : 15 min 45 s, comprise dans la cible de campagne. Voix originales, sous-titres FR/EN/ES visés. Chacun des textes suivants est une proposition à affiner au doublage.
 
 ## C01-IN — La dernière carte (40 s)
-- **Mise en scène :** Atelier, lueur chaude, gros plan de Kovi dans son petit wagon ; Nim se réveille, Maïa tend la carte.
+- **Mise en scène :** Atelier, lueur chaude, gros plan de Kovi dans son petit wagon ; Nim, petite créature lumineuse vivante, s'éveille et flotte au-dessus du wagon ; Maïa tend la carte.
 - **Dialogue :** Maïa : « Mara a laissé ceci pour toi. Il y a encore des routes. » Kovi : « Alors je vais la retrouver. »
-- **Audio :** grincement d'atelier, tintement de Nim, ambiance originale d'aube.
+- **Audio :** grincement d'atelier, tintement organique léger de Nim, ambiance originale d'aube.
 - **Transition :** fondu bref puis retour au jeu ou à l'écran de chapitre ; bouton Passer disponible à tout instant après le chargement.
 
 ## C01-OUT — Le premier signal (35 s)
@@ -70,7 +70,7 @@ Version 0.2 — 26 décembre 2026 ; storyboard et dialogues de travail. Aucune a
 - **Transition :** fondu bref puis retour au jeu ou à l'écran de chapitre ; bouton Passer disponible à tout instant après le chargement.
 
 ## C06-OUT — Renaissance (45 s)
-- **Mise en scène :** Le relais restaure une mémoire de Nim ; apparition furtive du nom Projet Renaissance, encore sans explication.
+- **Mise en scène :** La résonance du relais réveille un souvenir de Nim ; apparition furtive du nom Projet Renaissance, encore sans explication.
 - **Dialogue :** Nim : « Renaissance. Ce mot… je l'ai déjà entendu. »
 - **Audio :** parasites, souffle musical original.
 - **Transition :** fondu bref puis retour au jeu ou à l'écran de chapitre ; bouton Passer disponible à tout instant après le chargement.
@@ -136,7 +136,7 @@ Version 0.2 — 26 décembre 2026 ; storyboard et dialogues de travail. Aucune a
 - **Transition :** fondu bref puis retour au jeu ou à l'écran de chapitre ; bouton Passer disponible à tout instant après le chargement.
 
 ## Implémentation future dans Godot
-Une scène de cinématique par ID ; scène 3D native, AnimationPlayer/AnimationTree, Skeleton3D, Camera3D, déclencheurs et lumières optimisées. Pas d'utilisation de vidéos préfabriquées. Animation du visage et des lèvres (visèmes), yeux, oreilles et queue de Kovi, mains et visages des cinq dirigeants, animations du wagon et de Nim. Les mêmes GLB utilisés en jeu doivent rester cohérents à l'écran. Plans adaptés au format portrait, sans masquage par les commandes, avec safe areas pour sous-titres. Un gestionnaire de cinématiques contrôle audio, dialogue, sous-titres, verrouillage des entrées, caméra, pause, skip, sauvegarde/reprise et galerie. La fonction Passer applique les mêmes flags narratifs et récompenses que la fin naturelle (une seule fois), restaure contrôle/caméra/audio et présente un récapitulatif. Aucun joueur n'est obligé de visionner les scènes. Les cinématiques de fin se déclenchent après la réussite jouable, jamais à la place du boss. L'ultime scène du Conseil doit rester la conclusion canonique même si passée.
+Une scène de cinématique par ID ; scène 3D native, AnimationPlayer/AnimationTree, Skeleton3D, Camera3D, déclencheurs et lumières optimisées. Pas d'utilisation de vidéos préfabriquées. Animation du visage et des lèvres (visèmes), yeux, museau, petites oreilles, écailles et queue de Kovi, mains et visages des cinq dirigeants, animations du wagon et de Nim. Les mêmes GLB utilisés en jeu doivent rester cohérents à l'écran. Plans adaptés au format portrait, sans masquage par les commandes, avec safe areas pour sous-titres. Un gestionnaire de cinématiques contrôle audio, dialogue, sous-titres, verrouillage des entrées, caméra, pause, skip, sauvegarde/reprise et galerie. La fonction Passer applique les mêmes flags narratifs et récompenses que la fin naturelle (une seule fois), restaure contrôle/caméra/audio et présente un récapitulatif. Aucun joueur n'est obligé de visionner les scènes. Les cinématiques de fin se déclenchent après la réussite jouable, jamais à la place du boss. L'ultime scène du Conseil doit rester la conclusion canonique même si passée.
 
 ## Production et vérification
-Concepts du wagon et de Kovi à valider avant GLB. Créer les cinq humains et la station orbitale comme assets originaux, enregistrer voix et sons originaux à produire, importer puis vérifier leur synchronisation. Tests : skip à tout moment, reprise après mise en arrière-plan, doublage/subtitles, événements non dupliqués, affichage 9:16, FPS/mémoire, contraste, volume, transitions sans images noires prolongées. Pas de musique protégée ni de voix humaines clonées sans autorisation. Prévoir réglage des langues et réécoute depuis galerie.
+Concept Kovi pangolin et wagon validé ; concept Nim lumineux à valider avant GLB. Créer les cinq humains et la station orbitale comme assets originaux, enregistrer voix et sons originaux à produire, importer puis vérifier leur synchronisation. Tests : skip à tout moment, reprise après mise en arrière-plan, doublage/subtitles, événements non dupliqués, affichage 9:16, FPS/mémoire, contraste, volume, transitions sans images noires prolongées. Pas de musique protégée ni de voix humaines clonées sans autorisation. Prévoir réglage des langues et réécoute depuis galerie.
