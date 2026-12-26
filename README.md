@@ -3,7 +3,7 @@
 Jeu d’aventure 3D original de Sync 30 Numérique pour Android (portrait 9:16). Le wagon explorable et personnalisable est le cœur du jeu. L’écran de jeu est séparé du panneau des commandes, selon le principe validé pour VELUMI.
 
 ## État
-Préproduction narrative et technique — 26 décembre 2026. Treize GLB originaux animés (Kovi, Nim, Sillage et dix boss) sont disponibles et importés/testés sous Godot 4.8, soit 187 clips ; une scène de démonstration isolée de l'aura de Nim est disponible ; aucun jeu complet jouable, APK, AAB ni clé de signature n’est encore produit dans ce dépôt.
+Préproduction narrative et technique — 26 décembre 2026. Dix-huit GLB originaux animés (Kovi, Nim, Sillage, dix boss et cinq membres du Conseil) sont disponibles et importés/testés sous Godot 4.8, soit 287 clips ; une scène de démonstration isolée de l'aura de Nim est disponible ; aucun jeu complet jouable, APK, AAB ni clé de signature n’est encore produit dans ce dépôt.
 
 ## Navigation
 - `docs/BIBLE_NARRATIVE.md` : univers, personnages, campagne et fins (spoilers).
@@ -14,9 +14,10 @@ Préproduction narrative et technique — 26 décembre 2026. Treize GLB originau
 - `docs/SUIVI.md` : état et prochaines étapes.
 - `docs/GLB_P0.md` : rapport des premiers GLB animés.
 - `docs/BOSS_GLB.md` : catalogue et recette des dix boss animés.
+- `docs/CONSEIL_GLB.md` : modèles et animations des cinq dirigeants orbitaux.
 - `docs/COMPAGNON_FAUNE.md` : comportement autonome de Nim et faune.
 - `assets/effects/nim/` : aura lumineuse animée, scène Nim et shaders ; `qa/nim_aura/` : démonstration et recette.
-- `assets/glb/` : modèles originaux (Kovi, Nim, Sillage et dix boss + futurs assets) ; `assets/audio/`, `assets/textures/`, `assets/ui/`.
+- `assets/glb/` : modèles originaux (Kovi, Nim, Sillage, dix boss et cinq dirigeants + futurs assets) ; `assets/audio/`, `assets/textures/`, `assets/ui/`.
 - `game/` : futur projet Godot ; `qa/` : tests et critères de recette.
 - `release/signature/` : documentation publique de signature uniquement. Jamais de clés ou mots de passe dans le dépôt.
 

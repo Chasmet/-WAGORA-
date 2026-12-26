@@ -1,9 +1,9 @@
 # Journal de reprise WAGORA
-26 décembre 2026 — Préproduction v0.5
+26 décembre 2026 — Préproduction v0.6
 - Titre officiel retenu : WAGORA — Au-delà de l'horizon.
 - Dépôt : Chasmet/-WAGORA-. Interface portrait à deux zones, comme principe de VELUMI ; DA et modèle de commande originaux.
 - Bible narrative, 10 chapitres (50 séquences principales, 40 activités annexes, 680 minutes visées), gameplay, registre GLB : rédigés.
-- Cible Godot Android, offline, rendu 3D. Treize modèles GLB animés produits (Kovi, Nim, Sillage et dix boss, 187 clips) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
+- Cible Godot Android, offline, rendu 3D. Dix-huit modèles GLB animés produits (Kovi, Nim, Sillage, dix boss et cinq membres du Conseil, 287 clips) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
 - Dossier de signature : garder le matériel de signature réel dans un stockage privé sécurisé, jamais dans le dépôt Git, ni dans les notes ordinaires ; ne pas lire ou copier les clés d'autres jeux. Seules procédures/métadonnées non secrètes peuvent être documentées.
 - Décisions proposées par l'assistant : Kovi (petite créature fantastique), Nim, Arvélia située sur la Terre future, réseau des Voies, 10 chapitres et durées, progression par capacités, ratio conduite/exploration et interfaces, cibles GLB (165 estimés). Révision possible.
 - Dates, durées et volumes sont des objectifs. Plan de production : 1) concept art Kovi, Nim, Sillage, environnements et maquettes d'interface ; 2) lot GLB P0 ; 3) prototype Godot conduite, branches, frein, jeu 9:16 ; 4) verticale chapitre 1, tests Android ; 5) extension chapitres par lots avec QA ; 6) voix, son original et localisation ; 7) tests, signature sécurisée, APK privé, puis publication si autorisée.
@@ -39,3 +39,7 @@ Module Godot natif d'aura astrale livré dans `assets/effects/nim/` : halo addit
 10 modèles GLB originaux, 140 animations et 260 articulations. Textures intégrées, deux sockets (Impact et Aura) par modèle. 656 622 triangles cumulés, 42 951 012 octets cumulés. Godot 4.8 : 10 imports, 140 clips avec changement de poses, aucun échec. Interprétations stylisées des illustrations. Les collisions, LOD, effets, IA de combat et tests Android restent à réaliser. Voir `docs/BOSS_GLB.md`, `assets/glb/bosses/manifest.json`, `tools/build_bosses.py`, `qa/glb_bosses/`.
 
 Prochain lot proposé : faune alliée, neutre et hostile, rails modulaires et premier prototype de conduite.
+
+
+## Production des cinq membres du Conseil — 26 décembre 2026
+Cinq GLB Veyran, Dorian Vale, Sareth, Odran et Malken, 100 animations, 230 articulations et 50 cibles de déformation faciale. Godot 4.8 : cinq imports et 100 clips avec changement de poses, 50 cibles reconnues et pilotables. Visages texturés à partir des concepts originaux, corps et vêtements stylisés et simplifiés. Deux maillages par modèle, matériaux intégrés. Les animations assises et de colère sont livrées ; le doublage, la synchronisation phonétique, la mise en scène, les collisions, LOD et performances Android restent à réaliser. Voir `docs/CONSEIL_GLB.md`, `tools/build_council.py`, `qa/glb_council/`.
