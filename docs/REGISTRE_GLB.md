@@ -3,18 +3,22 @@ Tous les assets restent à créer. Chaque modèle est original ; les chiffres so
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
-| Personnages | 12 | Tavi, Mara, Maïa, Soran, Luma, Iven, Ravel, 5 archétypes PNJ |
+| Personnages | 17 | Kovi, Mara, Maïa, Soran, Luma, Iven, Ravel, 5 archétypes PNJ, les cinq dirigeants humains |
 | Wagon et systèmes | 18 | Sillage de base, modules fret/amphibie, bogies, roues, ressorts, attelage, frein, lampes, résonance, blindage, accessoires et variantes |
 | Rails et structures | 24 | 4 droits, 4 courbes, 2 pentes, 3 aiguillages, rampes, voie brisée, rails suspendus, ponts droit/courbe, traverses, barrières, butoir, ascenseur, station et pont tournant |
 | Créatures et automates | 20 | Nim, Cerf de Brume, poissons/raie, bouquetin, insectes, oiseaux, Veilleurs, Broyeur d'Écho, Four ambulant, Aiguilleur, Régulateur, Sentinelle, Orchestrateur et variantes |
 | Environnement végétal | 20 | arbres, racines, herbes, buissons, lianes, fleurs, racines géantes, algues |
 | Environnement minéral | 18 | rochers, cristaux, falaises modulaires, blocs neige, cendre, stalagmites, récifs |
-| Bâtiments et décors | 24 | atelier, habitations, abri, mines, quais, serres, centrale, archives, tours, balises et mobilier |
+| Bâtiments et décors | 32 | atelier, habitations, abri, mines, quais, serres, centrale, archives, tours, balises, mobilier et 8 éléments station orbitale |
 | Accessoires interactifs | 16 | leviers, commandes, caisses, bornes, treuil, citernes, panneaux, outils, colis, portes |
-| **Total cible** | **152** | estimatif, à ajuster aux tests de production |
+| **Total cible** | **165** | estimatif, à ajuster aux tests de production |
 
 ## Structure et règles
 assets/glb/characters, wagons, rails, creatures, vegetation, environment, buildings, props ; originaux de production et ressources optimisées séparés. ID stable `WGR_<catégorie>_<nom>_v001.glb`, échelle 1 unité = 1 mètre, orientation et pivots documentés, textures et droits identifiés. Rails : pivots et jonctions normalisés, extrémités compatibles, marquer sens de connexion, courbure et pente. Wagon : pivot châssis, essieux/roues séparés, socket d'attelage et d'assise, modules interchangeables ; ne pas fusionner toutes les pièces mobiles. Personnages : squelette retargetable, meshes propres, compression testée avec Godot et Android ; animations glTF validées après import.
-Collisions simplifiées séparées (pas de collision triangulaire complexe partout), volumes rigides solides ; surface de patte/pied définie. Animations Tavi : respiration, gestes idle variés, marche, course, saut, atterrissage, montée/descente du wagon, outil, interaction, échelle, assise et réactions. Nim : veille, marche, course, inspecter, lanterne, attache au wagon. Personnages et créatures ont des clips adaptés, sans duplication mécanique uniforme.
+Collisions simplifiées séparées (pas de collision triangulaire complexe partout), volumes rigides solides ; surface de patte/pied définie. Animations Kovi : respiration, gestes idle variés, marche, course, saut, atterrissage, montée/descente du wagon, outil, interaction, échelle, assise et réactions. Nim : veille, marche, course, inspecter, lanterne, attache au wagon. Personnages et créatures ont des clips adaptés, sans duplication mécanique uniforme.
 Métadonnées à renseigner : ID, nom, chapitre, statut (prévu/maquette/validé/intégré), auteur/provenance, licence, taille, nombre triangles, matériaux, animations, LOD, collision, chemin, compatibilité Android, date test. Ne pas marquer validé sans ouvrir le fichier et tester dans Godot. Ne pas utiliser d'assets ou de niveaux d'un jeu existant.
-P0 : Tavi, Nim, Sillage, rails droits/courbes/pentes/jonctions, gare, pièces de pont et végétation de vallée, outils, 2 PNJ, module de frein. Livrer d'abord un trajet pilote de 8–12 min avant de multiplier les chapitres.
+P0 : Kovi, Nim, Sillage, rails droits/courbes/pentes/jonctions, gare, pièces de pont et végétation de vallée, outils, 2 PNJ, module de frein. Livrer d'abord un trajet pilote de 8–12 min avant de multiplier les chapitres.
+
+
+## Extension cinématiques et Conseil (v0.2)
+Kovi : petite créature non humaine (55 cm environ), rig spécifique des oreilles, yeux, museau, cornes, queue et pattes, pose assise et socket du wagon adaptés. Finaliser sa silhouette après validation du concept. Mara : Orvin plus âgée, silhouette propre. Cinq humains originaux : cinq visages distincts (Veyran, Dorian Vale, Sareth, Odran, Malken), poses assises, se lever, gestes de rage, expressions, visèmes, regards. 8 éléments de la station Élytron : extérieur, baie incurvée, salle circulaire, table du Conseil, siège, écran holographique fictif, consoles, porte/couloir modulaires ; Terre en arrière-plan par environnement 3D/texture originale. Aucun nouveau GLB créé.

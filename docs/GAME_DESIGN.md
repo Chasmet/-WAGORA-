@@ -1,5 +1,5 @@
 # WAGORA — Game design et contraintes Android
-Version 0.1 — conception, pas d'implémentation.
+Version 0.2 — conception, pas d'implémentation.
 
 ## Boucle principale
 Arriver en gare, écouter les habitants, choisir des améliorations/itinéraires, conduire, résoudre un obstacle, secourir ou explorer, découvrir une nouvelle gare et l'enregistrer. Les rails ne sont pas un couloir automatique : anticiper les bifurcations et la pente, gérer vitesse/freinage, équilibre, charge et résonance. Environ 75 % de conduite, 25 % de gares, exploration à pied et énigmes (cible à tester). Aucun trajet ostensiblement long et vide pour gonfler la durée.
@@ -8,7 +8,7 @@ Le wagon suit un graphe de segments 3D (spline par voie, jonctions explicites, e
 
 ## Interface mobile : principe VELUMI, identité WAGORA distincte
 Portrait 9:16. Zone supérieure ~65 % : monde 3D plein cadre, caméra derrière le wagon, sans joystick ni bouton qui cachent le décor. Zone inférieure ~35 % : panneau de contrôle cuivre patiné, crème et bleu pétrole inspiré d'un tableau de bord ferroviaire original, sans reprise de l'habillage VELUMI.
-- Bandeau haut du panneau : portrait Tavi, intégrité du wagon, énergie, vitesse, mini-indication d'itinéraire, objectif/distance, pause, carte, sac/atelier.
+- Bandeau haut du panneau : portrait Kovi, intégrité du wagon, énergie, vitesse, mini-indication d'itinéraire, objectif/distance, pause, carte, sac/atelier.
 - Conduite : commande direction gauche/droite (aiguilles, équilibrage), accélérer, frein, saut/franchir, outil/résonance, interaction. Boutons contextualisés et indicateur de surcharge/adhérence. Multitouch accélérer/direction/frein testé.
 - À pied : joystick, sauter, courir, interagir, esquiver, outil ; bouton caméra et retour au wagon selon contexte.
 - Réglages : sensibilité, réduire tremblements et effets de mouvement, conduite assistée, contraste, taille de commandes, vibrations et volume. Lisibilité et repérage par formes et textes, pas par couleur seule. Respect des encoches, taille des petits écrans et navigation Android. Interface à maquettiser avant implémentation.
@@ -19,5 +19,9 @@ Sauvegarde locale : 10 emplacements proposés, autosave au checkpoint, sauvegard
 
 ## Monde et technique
 Godot 4.x stable à sélectionner après tests Android ; éventuelle branche expérimentale séparée. Renderer mobile/compatibility à comparer selon téléphone. Scènes de secteurs raccordés, chargement asynchrone et préchargement du prochain tronçon ; budget géométrie/textures/particules par secteur, LOD, culling, instancing végétation, object pooling et niveaux graphiques adaptatifs. Viser 30 FPS stables sur appareil cible standard, 60 FPS en option si mesures satisfaisantes. Aucune valeur n'est mesurée au stade préproduction.
-Appliquer le cahier technique Sync 30 : ponts, murs, rails et plateformes solides ; collisions entre personnages, animaux, wagon et décor ; éviter traversée du sol à haute vitesse (sweeps/shape casts selon besoin), tests des échelles/escaliers, IK des pieds, traces temporaires de pas/roues sur sable, neige, boue, poussière ; végétation réactive via shaders (pas un corps physique par brin), éclaboussures, vent, eau, météo, son spatial et animations mineures de respiration, regards, gestes de Tavi au repos avec variation. Wagon: rotations roues cohérentes, rebonds de suspension, grincements, frottements, particules, secousses contrôlées. Ni saccades ni clipping caméra ; options anti-mal des transports.
+Appliquer le cahier technique Sync 30 : ponts, murs, rails et plateformes solides ; collisions entre personnages, animaux, wagon et décor ; éviter traversée du sol à haute vitesse (sweeps/shape casts selon besoin), tests des échelles/escaliers, IK des pieds, traces temporaires de pas/roues sur sable, neige, boue, poussière ; végétation réactive via shaders (pas un corps physique par brin), éclaboussures, vent, eau, météo, son spatial et animations mineures de respiration, regards, gestes de Kovi au repos avec variation. Wagon: rotations roues cohérentes, rebonds de suspension, grincements, frottements, particules, secousses contrôlées. Ni saccades ni clipping caméra ; options anti-mal des transports.
 Musique et effets sonores originaux à produire ultérieurement ; aucune piste ou mélodie existante à reproduire. FR/EN/ES proposés, textes séparés des scènes pour faciliter localisation et sous-titres.
+
+
+## Cinématiques 3D natives
+22 scènes hors contrôle du joueur mais rendues par Godot, pas par vidéo externe : 20 ouvertures/clôtures, épilogue et Conseil. AnimationPlayer/AnimationTree et Camera3D avec transitions, marqueurs audio et sous-titres localisés, lumière optimisée. Séquence de jeu suspendue, aucun dégât ni entrée gameplay, panneau de commandes masqué temporairement, bouton Passer accessible. Sauter applique de façon idempotente les événements narratifs requis (checkpoint, mission, inventaire), arrête dialogues/effets, restaure caméra et contrôles et propose une phrase de résumé. Galerie de cinématiques rejouable, dialogues et musique originaux. FR/EN/ES visés ; doublage et animations à produire. Kovi est une créature de 55 cm : pivot, assise et commandes mis à l'échelle ; rig oreilles, queue, visage et pattes. Voir docs/CINEMATIQUES.md.

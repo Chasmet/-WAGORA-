@@ -7,6 +7,7 @@ Préproduction narrative et technique — 26 décembre 2026. Aucun jeu jouable, 
 
 ## Navigation
 - `docs/BIBLE_NARRATIVE.md` : univers, personnages, campagne et fins (spoilers).
+- `docs/CINEMATIQUES.md` : 22 scènes 3D natives, dialogues et finale orbitale (spoilers).
 - `docs/CHAPITRES.md` : déroulé détaillé et objectifs de chaque chapitre.
 - `docs/GAME_DESIGN.md` : gameplay, commandes, progression et performances Android.
 - `docs/REGISTRE_GLB.md` : catalogue des besoins 3D et conventions.
