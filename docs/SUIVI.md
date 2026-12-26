@@ -1,5 +1,5 @@
 # Journal de reprise WAGORA
-26 décembre 2026 — Préproduction v0.3
+26 décembre 2026 — Préproduction v0.4
 - Titre officiel retenu : WAGORA — Au-delà de l'horizon.
 - Dépôt : Chasmet/-WAGORA-. Interface portrait à deux zones, comme principe de VELUMI ; DA et modèle de commande originaux.
 - Bible narrative, 10 chapitres (50 séquences principales, 40 activités annexes, 680 minutes visées), gameplay, registre GLB : rédigés.
@@ -16,3 +16,7 @@ Le créateur a remplacé le héros humain par une petite créature fantastique, 
 
 ### Révision artistique v0.3
 Le créateur a validé le visuel de Kovi en petit pangolin fantastique, portant des écailles jade bordées de cuivre, une écharpe rouge et conduisant le Sillage bleu pétrole/laiton. L'ancien concept à grandes oreilles est rejeté. Le créateur demande que Nim soit une créature lumineuse vivante au lieu de l'automate. Nouveau concept Nim organique et flottant créé en image, à valider artistiquement. Fonctions : lumière, guidage, émotions, exploration et perception de la résonance. Aucun GLB, animation, cinématique ou APK produit à ce stade. Le principe 10 chapitres, 22 cinématiques, fin orbitale, est conservé.
+
+
+### Révision artistique et IA v0.4
+Le créateur valide Nim version astrale (indigo/violet, trois antennes lumineuses, trois queues et ventre doré). L'ancien concept végétal est conservé en tant que créature de la faune, nom provisoire Luméoles. Nim doit être autonome : voler dehors à côté, devant, derrière ; rentrer et sortir du wagon ; explorer ; défendre parfois Kovi, sans suivre un trajet figé ni prendre le contrôle du joueur. Conception d'une faune vivante, alliée, neutre et hostile, avec comportements par espèce. Concept du duo Kovi + Sillage et Nim à l'extérieur demandé. 8 nouvelles espèces de faune planifiées dont l'ancien concept, inventaire GLB estimé 173, à ajuster aux tests. Aucun GLB, animation ni IA implémenté.

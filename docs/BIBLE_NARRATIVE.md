@@ -1,5 +1,5 @@
 # WAGORA — Au-delà de l'horizon
-Bible narrative • version 0.3 • 26 décembre 2026 • Sync 30 Numérique
+Bible narrative • version 0.4 • 26 décembre 2026 • Sync 30 Numérique
 Statut : préproduction, scénario révisé selon les choix du créateur. Spoilers intégraux.
 
 ## Promesse
@@ -17,13 +17,14 @@ Petit Orvin d'environ 50 à 55 cm, fantastique pangolin intelligent, non humain.
 Les Orvins constituent une espèce fantastique originale, intelligente et capable de parler ; des communautés humaines et orvines cohabitent.
 
 ## Personnages et arcs
-- Nim : petite créature lumineuse vivante, organique et flottante, de la taille d'une paume, non robotique. Concept proposé : corps opalescent aqua translucide, cœur lumineux doré, yeux expressifs, nageoires en pétales, petite aigrette et lueur de queue. Cartographie, éclairage, alerte sonore et gestuelle, humour discret. Nim accompagne Kovi en flottant à côté du wagon ou en se posant à l'intérieur ; à pied, inspecte et revient. Sa sensibilité à la résonance fictive lui permet de reconnaître les anciennes stations et leurs signaux. Les souvenirs se débloquent progressivement. Son rôle est d'aider le joueur, jamais de gagner à sa place. Design exact à valider avant GLB.
+- Nim : petite créature astrale lumineuse vivante, organique et flottante, de la taille d'une paume, non robotique. Design validé par le créateur : corps arrondi translucide indigo/violet avec des constellations, ventre lumineux blanc-doré, yeux ambrés, trois antennes à extrémités lumineuses, deux petits ailerons, trois queues ondulantes de lumière. Nim vole librement autour du Sillage : à côté, devant ou derrière, se pose et rentre dans le wagon à son gré, en ressort et accompagne Kovi lors de l'exploration à pied. Curieux, il inspecte des éléments et peut défendre Kovi occasionnellement par une impulsion lumineuse non létale, sans jamais accomplir les missions à sa place. Sa sensibilité à la résonance fictive lui permet de reconnaître les anciennes stations et leurs signaux. Les souvenirs se débloquent progressivement. Voir docs/COMPAGNON_FAUNE.md.
 - Mara : sœur aînée orvine de Kovi, cartographe et chercheuse. A enregistré des messages dans les gares ; elle a rejoint les équipes de secours. Retrouvée au chapitre 9 ; ses preuves identifient le Projet Renaissance et sa source orbitale.
 - Maïa : mécanicienne humaine âgée, tutrice de Kovi, guide radio intermittente. Construit l'attelage et montre qu'une bonne réparation vaut plus qu'une accélération irréfléchie.
 - Soran : gardien du pont des brumes, puis régulateur du trafic ; défi à la confiance de Kovi, revient soutenir les convois.
 - Luma : jeune ingénieure de la Cité suspendue. Enseigne la résonance, rend le voyage vertical possible.
 - Iven : capitaine de maintenance de la baie, accompagne les secours et prépare la flotte de wagons flottants.
 - Ravel : ancien coordinateur de la Trame, opérateur terrestre du Conseil. Il a accepté le Grand Silence en prétendant préparer une renaissance contrôlée. Ses échanges avec une autorité anonyme sont révélés au chapitre 8. Face à Kovi et aux preuves, son verrou est neutralisé ; il ne possède ni l'autorité ni l'accès pour arrêter le plan orbital à lui seul. Il est arrêté par les autorités de la surface ; son sort reste secondaire et ne remplace jamais la fin canonique.
+- Luméoles (nom provisoire) : l'ancien concept de Nim, petite créature verte/bleue opalescente à quatre pétales, est conservé comme espèce de la faune. Les Luméoles vivent en groupes dans les milieux végétaux et peuvent guider ou fuir Kovi. D'autres espèces amies, neutres ou hostiles vivent leurs propres routines. Voir docs/COMPAGNON_FAUNE.md.
 - Les Veilleurs : machines anciennes de maintenance détournées par le Projet Renaissance ; certaines s'apaisent grâce à la résonance. Ennemis originaux, faune sauvage et obstacles naturels coexistent.
 
 ## Le Conseil des Cinq (les noms et fonctions sont proposés)
