@@ -1,9 +1,9 @@
 # Journal de reprise WAGORA
-26 décembre 2026 — Préproduction v0.4
+26 décembre 2026 — Préproduction v0.5
 - Titre officiel retenu : WAGORA — Au-delà de l'horizon.
 - Dépôt : Chasmet/-WAGORA-. Interface portrait à deux zones, comme principe de VELUMI ; DA et modèle de commande originaux.
 - Bible narrative, 10 chapitres (50 séquences principales, 40 activités annexes, 680 minutes visées), gameplay, registre GLB : rédigés.
-- Cible Godot Android, offline, rendu 3D. Trois modèles GLB animés Kovi, Nim et Sillage produits à la dernière étape (P0) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
+- Cible Godot Android, offline, rendu 3D. Treize modèles GLB animés produits (Kovi, Nim, Sillage et dix boss, 187 clips) ; aucune scène de jeu jouable, signature ou compilation APK réalisée.
 - Dossier de signature : garder le matériel de signature réel dans un stockage privé sécurisé, jamais dans le dépôt Git, ni dans les notes ordinaires ; ne pas lire ou copier les clés d'autres jeux. Seules procédures/métadonnées non secrètes peuvent être documentées.
 - Décisions proposées par l'assistant : Kovi (petite créature fantastique), Nim, Arvélia située sur la Terre future, réseau des Voies, 10 chapitres et durées, progression par capacités, ratio conduite/exploration et interfaces, cibles GLB (165 estimés). Révision possible.
 - Dates, durées et volumes sont des objectifs. Plan de production : 1) concept art Kovi, Nim, Sillage, environnements et maquettes d'interface ; 2) lot GLB P0 ; 3) prototype Godot conduite, branches, frein, jeu 9:16 ; 4) verticale chapitre 1, tests Android ; 5) extension chapitres par lots avec QA ; 6) voix, son original et localisation ; 7) tests, signature sécurisée, APK privé, puis publication si autorisée.
@@ -33,3 +33,9 @@ Prochain lot proposé : rails droits, courbes, pentes, aiguillages et prototype 
 
 ### Aura astrale de Nim — 26/12/2026
 Module Godot natif d'aura astrale livré dans `assets/effects/nim/` : halo additif violet-or, 8/20/32 particules en orbite via MultiMesh, OmniLight3D à intensité et portée animées, respiration lente et onde d'impulsion. `NimLuminous.tscn` instancie le GLB original, attache l'aura à l'os body et associe les clips aux six états : normal, guide, vol, alerte, défense et repos. Ombres désactivées par défaut, réduction des mouvements et lumière réelle désactivable. Test headless Godot 4.8 réussi (squelette, positions CPU envoyées au MultiMesh, énergie/portée, états, impulsions, qualité et indépendance des instances). Le rendu réel des pixels, les performances Android et l'intégration IA/physique/combats/niveaux restent à vérifier. Valeurs proposées : portée 1,15 à 3,35 m, impulsion 1,10 s. Démonstration isolée et procédure dans `qa/nim_aura/`.
+
+
+## Production des dix boss — 26 décembre 2026
+10 modèles GLB originaux, 140 animations et 260 articulations. Textures intégrées, deux sockets (Impact et Aura) par modèle. 656 622 triangles cumulés, 42 951 012 octets cumulés. Godot 4.8 : 10 imports, 140 clips avec changement de poses, aucun échec. Interprétations stylisées des illustrations. Les collisions, LOD, effets, IA de combat et tests Android restent à réaliser. Voir `docs/BOSS_GLB.md`, `assets/glb/bosses/manifest.json`, `tools/build_bosses.py`, `qa/glb_bosses/`.
+
+Prochain lot proposé : faune alliée, neutre et hostile, rails modulaires et premier prototype de conduite.
