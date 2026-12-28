@@ -1,5 +1,5 @@
 # Catalogue GLB prévisionnel — WAGORA
-Dix-huit modèles animés (Kovi, Nim, Sillage, dix boss et cinq membres du Conseil) ont été produits et importés dans Godot 4.8 ; les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
+Vingt assets uniques animés (Kovi, Nim, Sillage, dix boss, cinq membres du Conseil et deux ressources Élytron) ont été produits et importés dans Godot 4.8 ; cinq révisions V2 du Conseil s'ajoutent aux variantes V1, sans créer de nouvelles identités. Les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
@@ -45,3 +45,7 @@ Fichier : `assets/glb/wagons/WAGORA-Sillage-animated.glb`.
 
 ## Production des cinq membres du Conseil — 26 décembre 2026
 Cinq GLB Veyran, Dorian Vale, Sareth, Odran et Malken, 100 animations, 230 articulations et 50 cibles de déformation faciale. Godot 4.8 : cinq imports et 100 clips avec changement de poses, 50 cibles reconnues et pilotables. Visages texturés à partir des concepts originaux, corps et vêtements stylisés et simplifiés. Deux maillages par modèle, matériaux intégrés. Les animations assises et de colère sont livrées ; le doublage, la synchronisation phonétique, la mise en scène, les collisions, LOD et performances Android restent à réaliser. Voir `docs/CONSEIL_GLB.md`, `tools/build_council.py`, `qa/glb_council/`.
+
+
+## Élytron et doyens V2 — 28 décembre 2026
+Cinq versions V2 des mêmes doyens (V1 conservées en archive) et deux nouveaux modèles originaux : vaisseau Élytron (105652 triangles, 4 clips) et salle du Conseil (57144 triangles, 2 clips). 20 assets uniques au registre, 25 fichiers GLB avec les variantes V1. La recette Élytron charge les sept GLB, échantillonne les six mouvements du décor et les 100 clips des cinq doyens, contrôle 230 os, 50 morphs et cinq points orientés vers la table : 0 erreur. Voir docs/ELYTRON_GLB.md, assets/glb/council/manifest-v2.json, assets/glb/orbital/manifest.json et qa/glb_elytron/. Le jeu complet, la Terre en arrière-plan, les dialogues, le lipsync et les tests Android restent à réaliser.

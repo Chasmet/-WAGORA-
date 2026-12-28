@@ -22,3 +22,6 @@ Préproduction narrative et technique — 26 décembre 2026. Dix-huit GLB origin
 - `release/signature/` : documentation publique de signature uniquement. Jamais de clés ou mots de passe dans le dépôt.
 
 Licence des contenus et modèle économique à définir par le propriétaire. Les documents de conception ne constituent pas une promesse de fonctionnalités livrées.
+
+## Élytron — préproduction du 28 décembre 2026
+Les cinq doyens V2 et les deux GLB de l'Élytron sont dans assets/glb/council/ et assets/glb/orbital/. Consulter [la fiche technique](docs/ELYTRON_GLB.md) et [l'aperçu Godot](qa/glb_elytron/README.md). Le conseil final est préparé sous forme d'assets et d'une scène de recette ; le jeu jouable reste à construire.
