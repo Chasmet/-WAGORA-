@@ -3,12 +3,12 @@
   "package_name": "com.sync30.wagora",
   "channel": "direct-test",
   "available": false,
-  "version_code": 1,
-  "version_name": "0.1.0",
+  "version_code": 2,
+  "version_name": "0.1.1",
   "apk_url": null,
-  "apk_sha256": "466a6071ed3bed5473e5c14becff30da8e76de37a5747292fca6c4f1725897c8",
-  "apk_size_bytes": 132922500,
+  "apk_sha256": "767eda6c6a123339224a78a807b416c1fce89ed94f06762be6af2e347d16e3d9",
+  "apk_size_bytes": 132922583,
   "signer_sha256": "0b861b4f30c6ef92b9a4da7c8dc245ec9cc05152f6a481377a3ad0e8b96c4a67",
-  "status": "signed_preview_not_published",
+  "status": "signed_install_fix_not_published",
   "release_api": "https://api.github.com/repos/Chasmet/-WAGORA-/releases/latest"
 }

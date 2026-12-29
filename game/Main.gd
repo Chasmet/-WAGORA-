@@ -2,7 +2,7 @@ extends Control
 const WorldScript=preload("res://game/World.gd")
 const Chapters=preload("res://game/Chapters.gd")
 const Saves=preload("res://game/SaveStore.gd")
-const VERSION="0.1.0"
+const VERSION="0.1.1"
 const RELEASE_API="https://api.github.com/repos/Chasmet/-WAGORA-/releases/latest"
 const LOGO=preload("res://assets/ui/assets/WAGORA-Logo.png")
 const ART=preload("res://assets/ui/assets/WAGORA-Illustration-Accueil.png")
@@ -515,7 +515,7 @@ func _notification(what:int)->void:
 func _qa()->void:
  await get_tree().process_frame
  print("QA: HOME, 10 save slots, renderer=",RenderingServer.get_current_rendering_method())
- assert(newer("v0.2.0",VERSION));assert(not newer("v0.1.0",VERSION))
+ assert(newer("v0.2.0",VERSION));assert(not newer("v0.1.1",VERSION))
  var report=[]
  for n in range(10):
   start_game(10,{"chapter":n,"distance":3,"coins":0});await get_tree().process_frame
