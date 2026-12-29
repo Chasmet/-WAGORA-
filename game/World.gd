@@ -82,7 +82,7 @@ func create(ch:int,quality:int=0)->void:
  build_scenery()
  spawn_entities()
  fauna=FaunaLife.new();fauna.name="FauneVivante";add_child(fauna);fauna.populate(self,chapter,total,graphic_profile)
- camera=Camera3D.new();camera.fov=65;camera.near=0.06;camera.far=240
+ camera=Camera3D.new();camera.fov=59;camera.near=0.06;camera.far=240
  add_child(camera);camera.current=true
  update_scene(3.0,0.0,0.0,false,0.0,0.0,1.0,0.0,true)
 
@@ -96,8 +96,8 @@ func setup_light()->void:
  e.ambient_light_color=Chapters.SKIES[chapter];e.ambient_light_energy=0.46
  e.tonemap_mode=Environment.TONE_MAPPER_FILMIC
  e.glow_enabled=graphic_profile<2;e.glow_intensity=0.65;e.glow_bloom=0.08
- e.fog_enabled=true;e.fog_light_color=Chapters.SKIES[chapter];e.fog_density=0.009 if chapter!=8 else 0.021
- e.fog_sky_affect=0.15
+ e.fog_enabled=true;e.fog_light_color=Chapters.SKIES[chapter];e.fog_density=0.0038 if chapter!=8 else 0.010
+ e.fog_sky_affect=0.10
  env.environment=e;add_child(env)
  sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Chapters.LIGHT[chapter]
  sun.light_energy=1.35;sun.shadow_enabled=graphic_profile<3;sun.directional_shadow_max_distance=75 if graphic_profile==0 else 40
@@ -210,9 +210,9 @@ func multimesh(mesh:Mesh,mat:Material,transforms:Array[Transform3D],shadow:bool=
  scenery.add_child(node)
 func build_scenery()->void:
  var trunks:Array[Transform3D]=[];var crowns:Array[Transform3D]=[];var bushes:Array[Transform3D]=[];var stones:Array[Transform3D]=[];var flowers:Array[Transform3D]=[];var grass:Array[Transform3D]=[]
- var qty=120 if graphic_profile==0 else 78
+ var qty=210 if graphic_profile==0 else 130
  for i in range(qty):
-  var d=rng.randf_range(3,total-4);var x=rng.randf_range(5.5,26.0)*(1 if i%2==0 else -1)
+  var d=rng.randf_range(3,total-4);var x=rng.randf_range(3.9,24.0)*(1 if i%2==0 else -1)
   var pos=position_at(d)+right_at(d)*x;pos.y=ground_y(d,x)
   var h=rng.randf_range(2.0,5.0)*(1.8 if chapter==1 else 1.0)
   var yaw=rng.randf_range(0,TAU)
@@ -223,7 +223,7 @@ func build_scenery()->void:
   trunks.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(0.26,h,0.26)),pos+Vector3.UP*h*0.5))
   for j in range(3):
    var scale_factor=h*(0.39-0.07*j)
-   var crown_pos=pos+Vector3.UP*(h*(0.62+0.18*j))+Vector3(rng.randf_range(-0.2,0.2),0,rng.randf_range(-0.2,0.2))
+   var crown_pos=pos+Vector3.UP*(h*(0.62+0.18*j))+Vector3(rng.randf_range(-0.55,0.55),0,rng.randf_range(-0.55,0.55))
    crowns.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(scale_factor,scale_factor*0.83,scale_factor)),crown_pos))
  for i in range(qty*4):
   var d=rng.randf_range(0,total);var x=rng.randf_range(2.1,10.5)*(1 if i%2==0 else -1)
@@ -237,11 +237,11 @@ func build_scenery()->void:
   var pos=position_at(d)+right_at(d)*x;pos.y=ground_y(d,x)+0.11
   grass.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(rng.randf_range(0.04,0.08),rng.randf_range(0.18,0.46),0.075)),pos))
  var cylinder=CylinderMesh.new();cylinder.top_radius=0.59;cylinder.bottom_radius=1.0;cylinder.height=1.0;cylinder.radial_segments=7
- var sphere=SphereMesh.new();sphere.radius=1.0;sphere.height=2.0;sphere.radial_segments=10;sphere.rings=5
+ var sphere=SphereMesh.new();sphere.radius=1.0;sphere.height=2.0;sphere.radial_segments=14;sphere.rings=7
  var prism=PrismMesh.new()
  var rock=SphereMesh.new();rock.radius=1.0;rock.height=1.4;rock.radial_segments=6;rock.rings=3
  multimesh(cylinder,material(Color("#624938")),trunks)
- multimesh(sphere,material(Chapters.FLORA[chapter]),crowns)
+ multimesh(sphere,material(Chapters.FLORA[chapter].darkened(0.08)),crowns)
  multimesh(sphere,material(Chapters.FLORA[chapter].lightened(0.19)),bushes,false)
  multimesh(rock,material(Chapters.GROUND[chapter].darkened(0.1)),stones)
  multimesh(sphere,material(Color("#dd9de8") if chapter!=3 else Color("#ffb86b"),0.8,0,0.1),flowers,false)
@@ -265,6 +265,17 @@ func build_scenery()->void:
   var w=MeshInstance3D.new();w.mesh=water;w.material_override=wm;scenery.add_child(w)
   w.position=position_at(d)+right_at(d)*19.5+Vector3.DOWN*0.28;w.rotation.y=heading_at(d)
 
+func mesh_bounds(root:Node3D)->AABB:
+ var result=AABB();var first=true
+ var meshes=root.find_children("*","MeshInstance3D",true,false)
+ if root is MeshInstance3D:meshes.append(root)
+ for child in meshes:
+  var mi=child as MeshInstance3D
+  if not mi.mesh:continue
+  var local_xform=root.global_transform.affine_inverse()*mi.global_transform
+  var transformed=local_xform*mi.get_aabb()
+  result=transformed if first else result.merge(transformed);first=false
+ return result
 func spawn_entities()->void:
  wagon=Node3D.new();wagon.name="Sillage";add_child(wagon)
  wagon_model=spawn_asset(WAGON,wagon,Vector3.ZERO,0,Vector3.ONE*2.0,"Sillage_Idle")
@@ -282,8 +293,14 @@ func spawn_entities()->void:
  for i in range(36):
   var d=15.0+(total-45)*float(i)/36.0
   var side=0.0 if i%5!=0 else -2.35
-  var item=spawn_asset(GIFT if i%8==0 else PIECE,scenery,position_at(d)+right_at(d)*side+Vector3.UP*0.68,0,Vector3.ONE*1.6,"Idle")
-  if item:items.append({"d":d,"side":side,"node":item,"value":6 if i%8==0 else 1,"done":false})
+  var holder=Node3D.new();holder.name="Objet_%02d"%i;scenery.add_child(holder);holder.position=position_at(d)+right_at(d)*side+Vector3.UP*0.48
+  var item=spawn_asset(GIFT if i%8==0 else PIECE,holder,Vector3.ZERO,0,Vector3.ONE,"Idle")
+  if item:
+   var bounds=mesh_bounds(item)
+   if bounds.size.length()>0.01:
+    var factor=(0.50 if i%8==0 else 0.38)/maxf(bounds.size.x,maxf(bounds.size.y,bounds.size.z))
+    item.position=-bounds.get_center()*factor;item.scale=Vector3.ONE*factor
+   items.append({"d":d,"side":side,"node":holder,"value":6 if i%8==0 else 1,"done":false})
  for i in range(6):
   var d=total*(0.13+float(i)*0.12)
   var e=spawn_asset(Chapters.enemy_path(chapter),scenery,position_at(d)+right_at(d)*2.1,heading_at(d),Vector3.ONE*1.2,"Idle")
@@ -333,7 +350,12 @@ func update_scene(d:float,v:float,dt:float,on_foot:bool,offset:float,jump:float,
   if not en.done and is_instance_valid(en.node):
    var ed=float(en.d);var side=2.1+sin(time*0.8+ed)*0.8
    en.node.position=position_at(ed)+right_at(ed)*side+Vector3.UP*0.12
- var desired=focus+Vector3(0,2.65,-4.8).rotated(Vector3.UP,heading)
+ # Never allow uncollected props between the navigation camera and Sillage to dominate framing.
+ var view_d=foot_d if on_foot else d
+ for it in items:
+  if is_instance_valid(it.node):
+   it.node.visible=not it.done and (on_foot or float(it.d)>=view_d-0.8 or float(it.d)<view_d-8.0)
+ var desired=focus+Vector3(0,2.85,-5.7).rotated(Vector3.UP,heading)
  if on_foot:desired=focus+Vector3(0,2.0,-3.3).rotated(Vector3.UP,heading)
  if camera_first:camera.position=desired;camera_first=false
  else:camera.position=camera.position.lerp(desired,1.0-exp(-dt*6.0))

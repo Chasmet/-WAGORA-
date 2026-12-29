@@ -2,7 +2,8 @@ extends Control
 const WorldScript=preload("res://game/World.gd")
 const Chapters=preload("res://game/Chapters.gd")
 const Saves=preload("res://game/SaveStore.gd")
-const VERSION="0.1.1"
+const VERSION="0.1.2"
+const GAME_FRACTION=0.59
 const RELEASE_API="https://api.github.com/repos/Chasmet/-WAGORA-/releases/latest"
 const LOGO=preload("res://assets/ui/assets/WAGORA-Logo.png")
 const ART=preload("res://assets/ui/assets/WAGORA-Illustration-Accueil.png")
@@ -26,6 +27,9 @@ var nim_bar:ProgressBar
 var life_bar:ProgressBar
 var coins_label:Label
 var mode_button:Button
+var interact_button:Button
+var action_buttons:Array[Button]=[]
+var last_gate_hint=false
 var accel_button:Button
 var brake_button:Button
 var left_button:Button
@@ -161,43 +165,65 @@ func make_home()->void:
  var row=hbox(col);row.add_child(button("Nouvelle partie",func():slots(true)));row.add_child(button("Sauvegardes",func():slots(false)))
  col.add_child(button("Réglages",show_settings,49))
  col.add_child(label("SYNC 30 NUMÉRIQUE • APERÇU "+VERSION,11,MUTED,HORIZONTAL_ALIGNMENT_CENTER))
+# HUD labels must never wrap into one letter per line. All text outside HUD can still wrap.
+func hud_label(value:String,sz:int,color:Color=CREAM,align:int=HORIZONTAL_ALIGNMENT_LEFT)->Label:
+ var l=label(value,sz,color,align)
+ l.autowrap_mode=TextServer.AUTOWRAP_OFF
+ l.clip_text=true
+ l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+ return l
+func meter(parent:Node,title:String,color:Color)->ProgressBar:
+ var row=hbox(parent,7)
+ var name_label=hud_label(title,13,CREAM);name_label.custom_minimum_size=Vector2(70,20);row.add_child(name_label)
+ var bar=ProgressBar.new();bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;bar.custom_minimum_size.y=14;bar.max_value=100;bar.value=100;bar.show_percentage=false;row.add_child(bar)
+ var fill=StyleBoxFlat.new();fill.bg_color=color;fill.set_corner_radius_all(7)
+ var back=StyleBoxFlat.new();back.bg_color=Color("#142d33");back.border_color=Color("#456068");back.set_border_width_all(1);back.set_corner_radius_all(7)
+ bar.add_theme_stylebox_override("fill",fill);bar.add_theme_stylebox_override("background",back)
+ return bar
+func drive_button(value:String,action:Callable,height:int,fill:Color,border:Color)->Button:
+ var b=button(value,action,height);b.add_theme_font_size_override("font_size",17);b.size_flags_vertical=Control.SIZE_EXPAND_FILL
+ var normal=style(fill,border,12);normal.content_margin_left=3;normal.content_margin_right=3
+ b.add_theme_stylebox_override("normal",normal)
+ var pressed=style(fill.lightened(0.20),border.lightened(0.3),12);pressed.content_margin_left=3;pressed.content_margin_right=3
+ b.add_theme_stylebox_override("pressed",pressed)
+ return b
 func make_game()->void:
- game_view=SubViewportContainer.new();stack.add_child(game_view);game_view.anchor_right=1;game_view.anchor_bottom=0.617;game_view.stretch=true;game_view.mouse_filter=Control.MOUSE_FILTER_IGNORE
- sub=SubViewport.new();sub.name="Monde3D";sub.size=Vector2i(540,592);sub.render_target_update_mode=SubViewport.UPDATE_ALWAYS;sub.own_world_3d=true;game_view.add_child(sub)
- dash=PanelContainer.new();stack.add_child(dash);dash.anchor_top=0.617;dash.anchor_right=1;dash.anchor_bottom=1;dash.add_theme_stylebox_override("panel",style(INK,GOLD,0))
+ game_view=SubViewportContainer.new();stack.add_child(game_view);game_view.anchor_right=1;game_view.anchor_bottom=GAME_FRACTION;game_view.stretch=true;game_view.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ sub=SubViewport.new();sub.name="Monde3D";sub.size=Vector2i(540,566);sub.render_target_update_mode=SubViewport.UPDATE_ALWAYS;sub.own_world_3d=true;game_view.add_child(sub)
+ dash=PanelContainer.new();dash.name="TableauDeBord";stack.add_child(dash);dash.anchor_top=GAME_FRACTION;dash.anchor_right=1;dash.anchor_bottom=1
+ var dashboard_style=style(INK,GOLD,0);dashboard_style.content_margin_top=8;dashboard_style.content_margin_bottom=8;dashboard_style.content_margin_left=12;dashboard_style.content_margin_right=12
+ dash.add_theme_stylebox_override("panel",dashboard_style);dash.clip_contents=true
  var col=vbox(dash,5)
  var row=hbox(col,12)
- var gauges=VBoxContainer.new();gauges.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(gauges)
- var lr=hbox(gauges,5);lr.add_child(label("SILLAGE",12));life_bar=ProgressBar.new();life_bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;life_bar.custom_minimum_size.y=16;life_bar.max_value=100;life_bar.value=100;life_bar.show_percentage=false;lr.add_child(life_bar)
- var nr=hbox(gauges,5);nr.add_child(label("NIM       ",12));nim_bar=ProgressBar.new();nim_bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;nim_bar.custom_minimum_size.y=16;nim_bar.max_value=100;nim_bar.value=100;nim_bar.show_percentage=false;nr.add_child(nim_bar)
- var hp=StyleBoxFlat.new();hp.bg_color=Color("#7fc59b");hp.set_corner_radius_all(6);life_bar.add_theme_stylebox_override("fill",hp)
- var ep=StyleBoxFlat.new();ep.bg_color=Color("#c1a8ff");ep.set_corner_radius_all(6);nim_bar.add_theme_stylebox_override("fill",ep)
- speed_label=label("0 km/h",23,GOLD,HORIZONTAL_ALIGNMENT_CENTER);speed_label.custom_minimum_size.x=125;row.add_child(speed_label)
- var info=hbox(col,6)
- var goal=vbox(info,2);goal.size_flags_horizontal=Control.SIZE_EXPAND_FILL
- chapter_label=label("CHAPITRE 01",11,GOLD);goal.add_child(chapter_label);objective_label=label("Gare de Verrebois",16);goal.add_child(objective_label)
- for item in [["Carte",show_map],["Sac",show_bag],["Pause",show_pause]]:
-  var b=button(item[0],item[1],43);b.custom_minimum_size.x=60;b.size_flags_horizontal=Control.SIZE_SHRINK_END;info.add_child(b)
- status_label=label("Préparez le départ.",11,MUTED);status_label.custom_minimum_size.y=22;col.add_child(status_label)
+ var gauges=VBoxContainer.new();gauges.size_flags_horizontal=Control.SIZE_EXPAND_FILL;gauges.add_theme_constant_override("separation",3);row.add_child(gauges)
+ life_bar=meter(gauges,"SILLAGE",Color("#7fc59b"))
+ nim_bar=meter(gauges,"NIM",Color("#c1a8ff"))
+ var speed_col=VBoxContainer.new();speed_col.custom_minimum_size.x=125;speed_col.add_theme_constant_override("separation",0);row.add_child(speed_col)
+ speed_label=hud_label("0 km/h",23,GOLD,HORIZONTAL_ALIGNMENT_RIGHT);speed_label.custom_minimum_size.y=27;speed_col.add_child(speed_label)
+ coins_label=hud_label("0 pièces",13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT);speed_col.add_child(coins_label)
+ chapter_label=hud_label("CHAPITRE 01",12,GOLD);chapter_label.custom_minimum_size.y=17;col.add_child(chapter_label)
+ objective_label=hud_label("Gare de Verrebois",18);objective_label.custom_minimum_size.y=23;col.add_child(objective_label)
+ status_label=label("Préparez le départ.",13,MUTED);status_label.custom_minimum_size.y=36;status_label.max_lines_visible=2;status_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;col.add_child(status_label)
  var controls=hbox(col,7);controls.size_flags_vertical=Control.SIZE_EXPAND_FILL
- var steer=VBoxContainer.new();steer.size_flags_horizontal=Control.SIZE_EXPAND_FILL;controls.add_child(steer)
- steer.add_child(label("AIGUILLAGE / DIRECTION",11,GOLD,HORIZONTAL_ALIGNMENT_CENTER))
- var steer_row=hbox(steer,5);steer_row.size_flags_vertical=Control.SIZE_EXPAND_FILL
- left_button=button("←\nGauche",Callable(),70);right_button=button("→\nDroite",Callable(),70);steer_row.add_child(left_button);steer_row.add_child(right_button)
+ left_button=drive_button("◀\nGauche",Callable(),68,Color("#24494e"),GOLD);left_button.name="Gauche";controls.add_child(left_button)
+ right_button=drive_button("▶\nDroite",Callable(),68,Color("#24494e"),GOLD);right_button.name="Droite";controls.add_child(right_button)
+ brake_button=drive_button("▼\nFreiner",Callable(),68,Color("#683c35"),Color("#d0a67b"));brake_button.name="Freiner";controls.add_child(brake_button)
+ accel_button=drive_button("▲\nAccélérer",Callable(),68,Color("#235742"),Color("#98c69d"));accel_button.name="Accelerer";controls.add_child(accel_button)
  left_button.button_down.connect(func():
   if not mode_foot:choose_branch(-1)
  )
  right_button.button_down.connect(func():
   if not mode_foot:choose_branch(1)
  )
- accel_button=button("▲\nAccélérer",Callable(),83);brake_button=button("▼\nFreiner",Callable(),83)
- accel_button.size_flags_horizontal=Control.SIZE_SHRINK_END;accel_button.custom_minimum_size.x=88;brake_button.size_flags_horizontal=Control.SIZE_SHRINK_END;brake_button.custom_minimum_size.x=88
- accel_button.add_theme_stylebox_override("normal",style(Color("#235742"),Color("#98c69d"),9))
- brake_button.add_theme_stylebox_override("normal",style(Color("#683c35"),Color("#d0a67b"),9))
- controls.add_child(accel_button);controls.add_child(brake_button)
- var actions=hbox(col,6);actions.add_child(button("Franchir",do_jump,52));var rb=button("Résonance",resonate,52);rb.add_theme_stylebox_override("normal",style(Color("#42335d"),Color("#b4a1ed")));actions.add_child(rb)
- actions.add_child(button("Agir",interact,52));mode_button=button("À pied",toggle_foot,52);actions.add_child(mode_button)
- coins_label=label("0 pièces · Nim autonome",11,MUTED);col.add_child(coins_label)
+ var actions=hbox(col,7);actions.size_flags_vertical=Control.SIZE_EXPAND_FILL
+ var jump_btn=drive_button("Franchir",do_jump,52,Color("#24494e"),GOLD);jump_btn.name="Franchir";actions.add_child(jump_btn)
+ var rb=drive_button("Résonance",resonate,52,Color("#42335d"),Color("#b4a1ed"));rb.name="Resonance";actions.add_child(rb)
+ interact_button=drive_button("Agir",interact,52,Color("#54472c"),GOLD);interact_button.name="Agir";actions.add_child(interact_button)
+ mode_button=drive_button("À pied",toggle_foot,52,Color("#24494e"),GOLD);mode_button.name="ModePied";actions.add_child(mode_button)
+ action_buttons=[jump_btn,rb,interact_button,mode_button]
+ var nav=hbox(col,7)
+ for item in [["Carte",show_map],["Sac",show_bag],["Pause",show_pause]]:
+  var b=button(item[0],item[1],43);b.name=item[0];b.add_theme_font_size_override("font_size",16);nav.add_child(b);action_buttons.append(b)
 func make_overlay()->void:
  overlay=ColorRect.new();stack.add_child(overlay);overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);overlay.color=Color(0.015,0.07,0.09,0.86);overlay.hide()
 func open_modal(title:String)->VBoxContainer:
@@ -341,7 +367,7 @@ func start_game(s:int,data:Dictionary,keep_coins:bool=false)->void:
   if i in defeated:world.enemies[i].done=true;world.enemies[i].node.hide()
  apply_settings();running=true;paused=false;ambient.play();wheels.play();world.update_scene(d,0,0,false,0,0,d,2)
  set_mode_labels();refresh_hud()
- if data.is_empty() or d<=3.01:begin_cut(false)
+ if data.is_empty():begin_cut(false)
  save_game()
 func save_game()->void:
  if not running:return
@@ -396,14 +422,14 @@ func make_cinematic_ui()->void:
  cut_panel.add_theme_stylebox_override("panel",style(Color("#0a2028"),GOLD,10))
  var col=vbox(cut_panel,12);cut_label=label("",19,CREAM,HORIZONTAL_ALIGNMENT_CENTER);cut_label.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(cut_label);cut_skip=button("Passer",finish_cut,54);col.add_child(cut_skip);cut_panel.hide()
 func begin_cut(ending:bool)->void:
- cinematic=true;cut_time=0;cut_end=ending;speed=0;dash.hide();game_view.anchor_bottom=1.0;cut_panel.show()
+ cinematic=true;cut_time=0;cut_end=ending;speed=0;dash.hide();game_view.anchor_bottom=1.0;cut_panel.show();cut_skip.text="Passer"
  cut_label.text=("Kovi — La voie est libérée. Nim, allons plus loin !" if ending else "Chapitre %02d • %s\n\n%s"%[ch+1,Chapters.TITLES[ch],Chapters.GOALS[ch]])
 func finish_cut()->void:
  if finale:save_game();show_home();return
  if cut_end:
   if ch==9:game_completed=true;save_game();show_council();return
   start_game(slot,{"chapter":ch+1,"distance":3,"coins":coins,"health":100,"energy":100});return
- cinematic=false;cut_panel.hide();dash.show();game_view.anchor_bottom=0.617;world.camera_first=true;refresh_hud();save_game()
+ cinematic=false;cut_panel.hide();dash.show();game_view.anchor_bottom=GAME_FRACTION;world.camera_first=true;refresh_hud();save_game()
 func show_council()->void:
  # Real GLB room and five separate V2 models; prototype final native 3D sequence.
  finale=true;cinematic=true;cut_time=0;cut_panel.show();dash.hide();game_view.anchor_bottom=1
@@ -425,11 +451,17 @@ func refresh_hud()->void:
  chapter_label.text="CHAPITRE %02d • %s"%[ch+1,Chapters.TITLES[ch]]
  objective_label.text="Restaurer les relais %d/4"%relays if not boss_ready else "Gardien : résonance %d/3"%maxi(0,3-boss_hp)
  speed_label.text="%d km/h"%roundi(speed*3.6) if not mode_foot else "À PIED"
- life_bar.value=health;nim_bar.value=energy;coins_label.text="%d pièces · Nim autonome"%coins
+ life_bar.value=health;nim_bar.value=energy;coins_label.text="%d pièces"%coins
  var nearest=world.total-d
  for g in world.gates:
   if not g.done:nearest=minf(nearest,absf(float(g.d)-d))
- status_label.text=stage_message if stage_message_time>0 else "%s · Prochain objectif %d m"%[Chapters.STATIONS[ch],roundi(nearest)]
+ var can_act=false
+ for g in world.gates:
+  if not g.done and absf((foot_d if mode_foot else d)-float(g.d))<7.5 and speed<3:
+   can_act=true;break
+ interact_button.text="Agir !" if can_act else "Agir"
+ interact_button.add_theme_color_override("font_color",Color("#fff0ae") if can_act else CREAM)
+ status_label.text="Signal fermé : appuie sur AGIR pour ouvrir la voie." if can_act else stage_message if stage_message_time>0 else "%s · Objectif %d m"%[Chapters.STATIONS[ch],roundi(nearest)]
 func _process(dt:float)->void:
  if settings.auto_update and not qa_mode:
   update_clock+=dt
@@ -468,8 +500,8 @@ func _process(dt:float)->void:
   foot_side=clampf(foot_side+(float(right)-float(left))*2.5*dt,-4.5,4.5)
   world.play_animation(world.foot_model,"Kovi_Walk" if accel or brake or left or right else "Kovi_Idle_Breathe")
  else:
-  if left:choose_branch(-1)
-  elif right:choose_branch(1)
+  if left and junction_choice!=-1 and d>=world.branch_start-28 and d<=world.branch_start+1:choose_branch(-1)
+  elif right and junction_choice!=1 and d>=world.branch_start-28 and d<=world.branch_start+1:choose_branch(1)
   if brake:speed=maxf(0,speed-dt*8.5)
   elif accel:speed=minf(17,speed+dt*3.9)
   else:speed=maxf(0,speed-dt*0.38)
@@ -511,11 +543,50 @@ func _process(dt:float)->void:
    if fps<target*0.8:sub.scaling_3d_scale=maxf(0.6,sub.scaling_3d_scale-0.1)
  refresh_hud()
 func _notification(what:int)->void:
- if what==NOTIFICATION_APPLICATION_PAUSED and running:save_game()
+ if what==NOTIFICATION_APPLICATION_PAUSED:
+  held_touches.clear()
+  if running:save_game()
+# Regression test for all eleven interactive controls and the HUD labels.
+func qa_portrait()->void:
+ var root=get_tree().root
+ for screen in [Vector2i(540,960),Vector2i(540,1080),Vector2i(540,1200),Vector2i(540,1260)]:
+  root.size=screen
+  await get_tree().process_frame
+  await get_tree().process_frame
+  await get_tree().process_frame
+  var viewport=get_viewport_rect()
+  var panel=dash.get_global_rect()
+  assert(panel.end.y<=viewport.end.y+2,"HUD exceeds viewport: "+str(panel)+" vs "+str(viewport))
+  var tested:Array=[left_button,right_button,brake_button,accel_button]
+  tested.append_array(action_buttons)
+  for b in tested:
+   var rect=b.get_global_rect()
+   assert(b.is_visible_in_tree(),"hidden: "+str(b.name))
+   assert(rect.size.y>=42 and rect.size.x>=64,"small: "+str(b.name)+" "+str(rect))
+   assert(panel.grow(1).encloses(rect),"control clipped: "+str(b.name)+" "+str(rect)+" in "+str(panel))
+   assert(viewport.grow(1).encloses(rect),"outside screen: "+str(b.name))
+  for l in [chapter_label,objective_label,speed_label,coins_label]:
+   assert(l.get_line_count()==1,"wrapped: "+l.text)
+  print("PORTRAIT_PASS requested=",screen," viewport=",viewport.size," dashboard=",panel.size," minimum=",dash.get_combined_minimum_size()," controls=",tested.size()," accel=",accel_button.get_global_rect()," agir=",interact_button.get_global_rect())
+ # Verify touch hit testing using actual onscreen button positions and gate progression.
+ var t=InputEventScreenTouch.new();t.index=3;t.position=accel_button.get_global_rect().get_center();t.pressed=true
+ var initial=d;_input(t);assert(held_touches.get(3,"")=="accel")
+ for i in range(60):_process(1.0/60)
+ assert(d>initial+1.0 and speed>3.0,"acceleration failed")
+ t.pressed=false;_input(t);assert(not held_touches.has(3))
+ d=float(world.gates[0].d)-1.4;speed=0;refresh_hud()
+ assert(interact_button.text=="Agir !")
+ interact_button.pressed.emit();assert(relays==1,"Agir unable to restore first relay")
+ d=3;speed=0;repaired.clear();relays=0;world.gates[0].done=false;world.gates[0].node.show()
+ var first_item=world.items[1].node as Node3D
+ var bound=world.mesh_bounds(first_item)
+ assert(bound.size.length()<0.85,"collectible oversized: "+str(bound.size))
+ assert(world.fauna.get_child_count()>0,"fauna missing")
+ print("TOUCH_RELAY_PASS distance=",d," item_bounds=",bound.size," fauna_children=",world.fauna.get_child_count())
 func _qa()->void:
  await get_tree().process_frame
  print("QA: HOME, 10 save slots, renderer=",RenderingServer.get_current_rendering_method())
- assert(newer("v0.2.0",VERSION));assert(not newer("v0.1.1",VERSION))
+ assert(newer("v0.2.0",VERSION));assert(not newer("v0.1.2",VERSION))
  var report=[]
  for n in range(10):
   start_game(10,{"chapter":n,"distance":3,"coins":0});await get_tree().process_frame
@@ -523,6 +594,7 @@ func _qa()->void:
   assert(is_instance_valid(world.wagon_model));assert(is_instance_valid(world.kovi_model));assert(is_instance_valid(world.nim_model));assert(is_instance_valid(world.boss))
   assert(world.segments.size()>=48);assert(world.items.size()==36);assert(world.enemies.size()==6);assert(world.gates.size()==4)
   assert(world.position_at(0).distance_to(world.position_at(8.01))>7.9)
+  if n==0:await qa_portrait()
   d=float(world.gates[0].d)-1.4;speed=0;interact();assert(relays==1)
   toggle_foot();assert(mode_foot);toggle_foot();assert(not mode_foot)
   save_game();assert(Saves.load_slot(10).get("chapter")==n)
@@ -541,3 +613,4 @@ func _qa()->void:
  finish_cut()
  print("WAGORA_QA_PASS ",report.size()," chapitres; résonance/relai/sauvegarde; 3 modèles principaux; 10 boss; Conseil")
  get_tree().quit(0)
+
