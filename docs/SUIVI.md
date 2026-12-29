@@ -54,3 +54,6 @@ Cinq versions V2 des mêmes doyens (V1 conservées en archive) et deux nouveaux 
 
 ## Signature et canal de mise à jour — 29 décembre 2026
 Clé PKCS#12 dédiée RSA 3072 créée et test de signature cryptographique réussi ; sauvegarde privée CHK et mot de passe séparé, lecture de contrôle exacte. Le certificat public et sa procédure sont dans `release/signature/`. Identifiant Android proposé : `com.sync30.wagora`. Canal inactif et outil de contrôle du certificat, du package, du versionCode et du SHA-256 préparés ; le client Godot, l’APK signé et le test réel des mises à jour restent à faire. Ne jamais intégrer les secrets au dépôt.
+
+## Synchronisation exhaustive CHK — 29 décembre 2026
+47 fichiers GLB distincts vérifiés par empreinte Git : 40 actifs (404 clips), 5 anciennes versions V1 et 2 variantes de commandants non validées. 146 736 484 octets au total. Le fichier du Sillage présent deux fois dans CHK n'a qu'une entrée dans Git. Les deux variantes sont importées directement de CHK dans `assets/glb/council/alternatives/`, avec les noms d'origine et tailles contrôlées ; aucun test Godot de ces deux variantes ni remplacement des V2. Ne pas les inclure dans les modèles actifs avant validation.

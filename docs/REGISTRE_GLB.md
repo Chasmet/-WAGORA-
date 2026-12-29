@@ -53,3 +53,6 @@ Cinq versions V2 des mêmes doyens (V1 conservées en archive) et deux nouveaux 
 
 ## Lot 01 — 29 décembre 2026
 10 objets récupérables (31 clips) et 10 ennemis ordinaires (80 clips), soit 20 nouveaux GLB et 111 clips. 61 100 triangles, 146 os et 4 658 324 octets au total. Recette d'import et de lecture des clips Godot réussie. Les collisions, récompenses, IA et intégration dans le jeu restent à réaliser. Voir `assets/glb/collectibles/manifest.json`, `assets/glb/enemies/manifest.json` et `qa/lot01/`.
+
+## Synchronisation exhaustive CHK — 29 décembre 2026
+47 fichiers GLB distincts vérifiés par empreinte Git : 40 actifs (404 clips), 5 anciennes versions V1 et 2 variantes de commandants non validées. 146 736 484 octets au total. Le fichier du Sillage présent deux fois dans CHK n'a qu'une entrée dans Git. Les deux variantes sont importées directement de CHK dans `assets/glb/council/alternatives/`, avec les noms d'origine et tailles contrôlées ; aucun test Godot de ces deux variantes ni remplacement des V2. Ne pas les inclure dans les modèles actifs avant validation.
