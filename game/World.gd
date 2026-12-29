@@ -1,6 +1,28 @@
 extends Node3D
 const Chapters=preload("res://game/Chapters.gd")
 const FaunaLife=preload("res://game/FaunaLife.gd")
+const Route=preload("res://game/Route.gd")
+const Biome=preload("res://game/Biome.gd")
+var loop=preload("res://game/Loop.gd").new()
+var biome
+var sector=0
+var rail_nodes=[]
+var mile_index:PackedInt32Array=[]
+var next_cull=-100.0
+var next_boss_move=""
+var boss_stage=0
+var nim_cast=0.0
+var steering=0.0
+var brake_fx=false
+var shocks=0.0
+var boss_time=0.0
+var run_d=0.0
+var world_events:Array[Dictionary]=[]
+var arch:Node3D
+var warp_ring:Node3D
+var fork:Node3D
+var fork_signs=[]
+var intent=0
 var fauna
 const HERO="res://assets/glb/characters/WAGORA-Kovi-animated.glb"
 const WAGON="res://assets/glb/wagons/WAGORA-Sillage-animated.glb"
@@ -73,18 +95,16 @@ func play_animation(root:Node,desired:String,loop:bool=true)->void:
  if loop:p.get_animation(desired).loop_mode=Animation.LOOP_LINEAR
  p.play(desired,0.22)
 
-func create(ch:int,quality:int=0)->void:
- chapter=ch;graphic_profile=quality;rng.seed=12371+ch*173
+func create(ch:int,quality:int=0,zone:int=0)->void:
+ chapter=ch;sector=zone;graphic_profile=quality;rng.seed=12371+ch*173+sector*501
  scenery=Node3D.new();scenery.name="Secteurs";add_child(scenery)
- setup_light()
- build_rails()
- build_land()
- build_scenery()
+ setup_light();build_rails()
+ biome=Biome.new();add_child(biome);biome.populate(self,chapter,sector,graphic_profile)
  spawn_entities()
  fauna=FaunaLife.new();fauna.name="FauneVivante";add_child(fauna);fauna.populate(self,chapter,total,graphic_profile)
- camera=Camera3D.new();camera.fov=59;camera.near=0.06;camera.far=240
+ camera=Camera3D.new();camera.fov=61;camera.near=0.09;camera.far=460
  add_child(camera);camera.current=true
- update_scene(3.0,0.0,0.0,false,0.0,0.0,1.0,0.0,true)
+ update_scene(3.0,0.0,0.0,false,0.0,0.0,3.0,0.0,true)
 
 func setup_light()->void:
  env=WorldEnvironment.new();var e=Environment.new();var sky=Sky.new()
@@ -104,31 +124,32 @@ func setup_light()->void:
  add_child(sun)
  flash=OmniLight3D.new();flash.light_color=Color("#ffb05e");flash.omni_range=7;flash.light_energy=0;add_child(flash)
 
+func loop_clearance(d:float)->bool:
+ return loop.index>=0 and absf(loop.mid-d)<20.0
+
 func build_rails()->void:
- var origin=Vector3.ZERO
- var angle=0.0
- # 5 connected sectors, with a different curvature rhythm per biome. No teleportation between rail segments.
- var count=48+chapter*2
- var direction=1
- for i in range(count):
-  var kind="Rail-Droit";var sign_curve=0;var slope=0.0
-  var k=i%12
-  if k==3 or k==7:
-   sign_curve=direction if k==3 else -direction;kind="Rail-Courbe"
-  elif k==5 or k==10:
-   slope=1.25 if k==5 else -1.25;kind="Rail-Rampe"
-  if k==11:direction*=-1
-  var length=8.0 if sign_curve==0 else RADIUS*ARC
-  var s={"start":total,"length":length,"p":origin,"angle":angle,"curve":sign_curve,"slope":slope}
-  segments.append(s)
-  var mesh=spawn_asset(Chapters.world_path(chapter,kind),scenery,origin,angle)
-  if mesh:
-   if sign_curve==-1:mesh.scale.x=-1
+ segments=Route.layout(chapter,sector)
+ total=float(segments[-1].start)+float(segments[-1].length)
+ loop.prepare(segments,total,chapter,sector)
+ mile_index.resize(ceili(total)+2)
+ for i in segments.size():
+  var seg=segments[i]
+  var origin:Vector3=seg.p
+  var angle:float=seg.angle
+  var slope:float=seg.slope
+  for k in range(ceili(seg.start),ceili(seg.start+seg.length)):mile_index[k]=i
+  if loop.index>=0 and absi(i-loop.index)<=1:
+   rail_nodes.append(null)
+   continue
+  var kind="Rail-Courbe" if seg.curve!=0 else "Rail-Rampe" if slope!=0 else "Rail-Droit"
+  var rail=spawn_asset(Chapters.world_path(chapter,kind),scenery,origin,angle)
+  if rail:
+   if seg.curve==-1:rail.scale.x=-1
    if slope<0:
-    # Downhill uses the ramp rotated 180° and placed at the lower end.
-    mesh.rotation.y=angle+PI
-    mesh.position=origin+Vector3(0,slope,8).rotated(Vector3.UP,angle)
-  origin=segment_point(s,1.0);angle+=float(sign_curve)*ARC;total+=length
+    rail.rotation.y=angle+PI
+    rail.position=origin+Vector3(0,slope,8).rotated(Vector3.UP,angle)
+   rail_nodes.append(rail)
+ loop.build(self)
  branch_start=total*0.43
  # Native rail mesh creates a bypass at the junction. The route reconnects smoothly.
  branch_mesh=Node3D.new();scenery.add_child(branch_mesh)
@@ -162,10 +183,10 @@ func segment_point(s:Dictionary,t:float)->Vector3:
  var o:Vector3=s.p
  return o+local.rotated(Vector3.UP,float(s.angle))
 func segment_at(d:float)->Dictionary:
- var n=clampf(d,0,total-0.001)
- for s in segments:
-  if n<float(s.start)+float(s.length):return s
- return segments[-1]
+ var n=clampf(d,0,total-0.002)
+ var i=mile_index[int(n)]
+ if i+1<segments.size() and n>=float(segments[i+1].start):i+=1
+ return segments[i]
 func position_at(d:float)->Vector3:
  var s=segment_at(d);return segment_point(s,clampf((d-float(s.start))/float(s.length),0.0,1.0))
 func heading_at(d:float)->float:
@@ -175,28 +196,8 @@ func bypass(d:float,side:int)->float:
  if d<branch_start or d>branch_start+24:return 0.0
  return sin((d-branch_start)/24.0*PI)*3.2*float(side)
 func ground_y(d:float,x:float)->float:
- var a=absf(x);return position_at(d).y-0.43 + smoothstep(2.2,12.0,a)*(sin(d*0.075+x*0.19)*1.2+cos(d*0.041-x*0.26)*0.75)+smoothstep(10,30,a)*(1.6+sin(d*0.027+x*0.12)*2.8)
-
-func build_land()->void:
- var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
- var noise=FastNoiseLite.new();noise.seed=chapter*91+52;noise.frequency=0.105
- var ds=2.0;var width_step=2.0
- for i in range(int(total/ds)):
-  var da=float(i)*ds;var db=da+ds
-  for j in range(-14,14):
-   var xa=float(j)*width_step;var xb=xa+width_step
-   for v in [Vector2(da,xa),Vector2(db,xa),Vector2(da,xb),Vector2(da,xb),Vector2(db,xa),Vector2(db,xb)]:
-    var pt=position_at(v.x)+right_at(v.x)*v.y;pt.y=ground_y(v.x,v.y)
-    var shade=clampf(0.5+noise.get_noise_2d(v.x,v.y),0.0,1.0)
-    var col=Chapters.GROUND[chapter].lerp(Chapters.GROUND[chapter].lightened(0.34),shade*0.8)
-    if absf(v.y)<2.1:col=Color("#806d54").lerp(Chapters.GROUND[chapter],0.3)
-    st.set_color(col);st.add_vertex(pt)
- st.generate_normals();var mesh=st.commit()
- land_material=material(Chapters.GROUND[chapter]);land_material.vertex_color_use_as_albedo=true;land_material.cull_mode=BaseMaterial3D.CULL_DISABLED
- var land=MeshInstance3D.new();land.mesh=mesh;land.material_override=land_material;scenery.add_child(land)
- # Actual terrain collision for future physics actors.
- var body=StaticBody3D.new();var shape=CollisionShape3D.new();shape.shape=mesh.create_trimesh_shape();body.add_child(shape);land.add_child(body)
-
+ if is_instance_valid(biome):return biome.terrain_height(self,d,x)
+ return position_at(d).y-0.43
 func box_mesh(size:Vector3,mat:Material)->MeshInstance3D:
  var m=BoxMesh.new();m.size=size
  var o=MeshInstance3D.new();o.mesh=m;o.material_override=mat;return o
@@ -208,63 +209,6 @@ func multimesh(mesh:Mesh,mat:Material,transforms:Array[Transform3D],shadow:bool=
  var node=MultiMeshInstance3D.new();node.multimesh=mm;node.material_override=mat
  if not shadow:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  scenery.add_child(node)
-func build_scenery()->void:
- var trunks:Array[Transform3D]=[];var crowns:Array[Transform3D]=[];var bushes:Array[Transform3D]=[];var stones:Array[Transform3D]=[];var flowers:Array[Transform3D]=[];var grass:Array[Transform3D]=[]
- var qty=210 if graphic_profile==0 else 130
- for i in range(qty):
-  var d=rng.randf_range(3,total-4);var x=rng.randf_range(3.9,24.0)*(1 if i%2==0 else -1)
-  var pos=position_at(d)+right_at(d)*x;pos.y=ground_y(d,x)
-  var h=rng.randf_range(2.0,5.0)*(1.8 if chapter==1 else 1.0)
-  var yaw=rng.randf_range(0,TAU)
-  if chapter in [2,3,4,7,9]:
-   var k=rng.randf_range(0.5,2.1)
-   stones.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(k,k*1.6,k)),pos+Vector3.UP*k*0.5))
-   continue
-  trunks.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(0.26,h,0.26)),pos+Vector3.UP*h*0.5))
-  for j in range(3):
-   var scale_factor=h*(0.39-0.07*j)
-   var crown_pos=pos+Vector3.UP*(h*(0.62+0.18*j))+Vector3(rng.randf_range(-0.55,0.55),0,rng.randf_range(-0.55,0.55))
-   crowns.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(scale_factor,scale_factor*0.83,scale_factor)),crown_pos))
- for i in range(qty*4):
-  var d=rng.randf_range(0,total);var x=rng.randf_range(2.1,10.5)*(1 if i%2==0 else -1)
-  var pos=position_at(d)+right_at(d)*x;pos.y=ground_y(d,x)
-  var scale_factor=rng.randf_range(0.14,0.48)
-  bushes.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(scale_factor,scale_factor*0.65,scale_factor)),pos+Vector3.UP*scale_factor*0.3))
-  flowers.append(Transform3D(Basis().scaled(Vector3.ONE*0.10),pos+Vector3.UP*(scale_factor*0.7)))
-  if i%4==0:stones.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*rng.randf_range(0.2,0.65)),pos+Vector3.UP*0.12))
- for i in range(qty*9):
-  var d=rng.randf_range(0,total);var x=rng.randf_range(1.9,9.0)*(1 if i%2==0 else -1)
-  var pos=position_at(d)+right_at(d)*x;pos.y=ground_y(d,x)+0.11
-  grass.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(rng.randf_range(0.04,0.08),rng.randf_range(0.18,0.46),0.075)),pos))
- var cylinder=CylinderMesh.new();cylinder.top_radius=0.59;cylinder.bottom_radius=1.0;cylinder.height=1.0;cylinder.radial_segments=7
- var sphere=SphereMesh.new();sphere.radius=1.0;sphere.height=2.0;sphere.radial_segments=14;sphere.rings=7
- var prism=PrismMesh.new()
- var rock=SphereMesh.new();rock.radius=1.0;rock.height=1.4;rock.radial_segments=6;rock.rings=3
- multimesh(cylinder,material(Color("#624938")),trunks)
- multimesh(sphere,material(Chapters.FLORA[chapter].darkened(0.08)),crowns)
- multimesh(sphere,material(Chapters.FLORA[chapter].lightened(0.19)),bushes,false)
- multimesh(rock,material(Chapters.GROUND[chapter].darkened(0.1)),stones)
- multimesh(sphere,material(Color("#dd9de8") if chapter!=3 else Color("#ffb86b"),0.8,0,0.1),flowers,false)
- multimesh(prism,material(Chapters.FLORA[chapter].lightened(0.14)),grass,false)
- # Existing authored panorama and stations are real animated 3D assets.
- for i in range(3):
-  var d=total*(0.12+float(i)*0.35);var side=1 if i%2==0 else -1
-  var obj=spawn_asset(Chapters.world_path(chapter,"Panorama-anime"),scenery,position_at(d)+right_at(d)*side*30+Vector3.DOWN*0.9,heading_at(d),Vector3.ONE,"Ambiance")
-  if obj:obj.name="Panorama_%d"%i
- for fraction in [0.025,0.23,0.51,0.76,0.97]:
-  var d=total*fraction
-  var station=spawn_asset(Chapters.world_path(chapter,"Gare-anime"),scenery,position_at(d)+right_at(d)*4.0,heading_at(d),Vector3.ONE,"Ambiance")
-  if station: station.name="Gare_%d"%int(d)
- # Shallow dynamic water or biome-specific flowing material on the valley side.
- var water=PlaneMesh.new();water.size=Vector2(10,65);water.subdivide_width=6;water.subdivide_depth=24
- var sh=Shader.new();sh.code="shader_type spatial; render_mode cull_disabled; uniform vec4 water_color:source_color=vec4(0.1,0.54,0.63,1.0); void vertex(){VERTEX.y+=sin(VERTEX.z*0.7+TIME*1.3)*0.055+cos(VERTEX.x*2.0+TIME)*0.025;} void fragment(){float w=sin(UV.y*42.0+TIME*1.9+sin(UV.x*18.0))*0.5+0.5; ALBEDO=mix(water_color.rgb,water_color.rgb*1.4,w*0.20); METALLIC=0.25; ROUGHNESS=0.22;}"
- var wm=ShaderMaterial.new();wm.shader=sh
- wm.set_shader_parameter("water_color", Color("#ba492a") if chapter==3 else Color("#318899") if chapter not in [2,7,9] else Color("#6761a4"))
- for i in range(4):
-  var d=total*(0.16+float(i)*0.23)
-  var w=MeshInstance3D.new();w.mesh=water;w.material_override=wm;scenery.add_child(w)
-  w.position=position_at(d)+right_at(d)*19.5+Vector3.DOWN*0.28;w.rotation.y=heading_at(d)
-
 func mesh_bounds(root:Node3D)->AABB:
  var result=AABB();var first=true
  var meshes=root.find_children("*","MeshInstance3D",true,false)
@@ -285,36 +229,114 @@ func spawn_entities()->void:
  spawn_asset(HERO,foot_model,Vector3.ZERO,0,Vector3.ONE*1.5,"Kovi_Idle_Breathe");foot_model.visible=false
  nim=Node3D.new();nim.name="Nim";add_child(nim)
  nim_model=spawn_asset(NIM,nim,Vector3.ZERO,0,Vector3.ONE*2.6,"Nim_Idle_Hover")
- var gl=SphereMesh.new();gl.radius=0.27;gl.height=0.54
+ var gl=SphereMesh.new();gl.radius=0.31;gl.height=0.62
  var halo=MeshInstance3D.new();halo.mesh=gl
- var hm=material(Color(0.63,0.38,1.0,0.13),0.2,0,1.6);hm.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;hm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ var hm=material(Color(0.63,0.38,1.0,0.095),0.2,0,1.6);hm.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;hm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
  halo.material_override=hm;nim.add_child(halo);halo.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  nim_light=OmniLight3D.new();nim_light.light_color=Color("#bea2ff");nim_light.omni_range=3.0;nim_light.light_energy=1.8;nim.add_child(nim_light)
- for i in range(36):
-  var d=15.0+(total-45)*float(i)/36.0
-  var side=0.0 if i%5!=0 else -2.35
-  var holder=Node3D.new();holder.name="Objet_%02d"%i;scenery.add_child(holder);holder.position=position_at(d)+right_at(d)*side+Vector3.UP*0.48
-  var item=spawn_asset(GIFT if i%8==0 else PIECE,holder,Vector3.ZERO,0,Vector3.ONE,"Idle")
+ # Bunches of coins describe the curve rather than filling the vanishing point.
+ var gifts=[GIFT,PIECE]
+ var sizes=[0.0,0.0]
+ var centers=[Vector3.ZERO,Vector3.ZERO]
+ for i in range(48):
+  var at=18.0+(total-82.0)*float(i/3)/16.0+2.6*(i%3)
+  if loop.contains(at):continue
+  if at>branch_start-4 and at<branch_start+28:continue
+  var side=0.0
+  var k=0 if (i%15==8) else 1
+  var holder=Node3D.new();holder.name="Objet_%02d"%i;scenery.add_child(holder);holder.position=position_at(at)+Vector3.UP*0.61
+  var item=spawn_asset(gifts[k],holder,Vector3.ZERO,heading_at(at),Vector3.ONE,"Idle")
   if item:
-   var bounds=mesh_bounds(item)
-   if bounds.size.length()>0.01:
-    var factor=(0.50 if i%8==0 else 0.38)/maxf(bounds.size.x,maxf(bounds.size.y,bounds.size.z))
-    item.position=-bounds.get_center()*factor;item.scale=Vector3.ONE*factor
-   items.append({"d":d,"side":side,"node":holder,"value":6 if i%8==0 else 1,"done":false})
- for i in range(6):
-  var d=total*(0.13+float(i)*0.12)
-  var e=spawn_asset(Chapters.enemy_path(chapter),scenery,position_at(d)+right_at(d)*2.1,heading_at(d),Vector3.ONE*1.2,"Idle")
-  if e:enemies.append({"d":d,"node":e,"done":false})
- for i in range(4):
-  var d=total*(0.20+0.19*float(i));var g=Node3D.new();scenery.add_child(g);g.position=position_at(d)
-  var pillar_mat=material(Color("#173b45"),0.43,0.3);var em=material(Color("#f7b258"),0.25,0.1,1.6)
-  for side in [-1,1]:
-   var pole=box_mesh(Vector3(0.22,2.2,0.22),pillar_mat);g.add_child(pole);pole.position=right_at(d)*1.6*side+Vector3.UP*1.1
-   var lamp=box_mesh(Vector3(0.35,0.33,0.35),em);g.add_child(lamp);lamp.position=right_at(d)*1.6*side+Vector3.UP*2.2
-  gates.append({"d":d,"node":g,"done":false})
- var bd=total-13
- boss=spawn_asset(Chapters.boss_path(chapter),scenery,position_at(bd)+Vector3.UP*0.06,heading_at(bd)+PI,Vector3.ONE,"B%02d_Idle"%(chapter+1))
+   if sizes[k]==0.0:
+    var bounds=mesh_bounds(item)
+    sizes[k]=(0.54 if k==0 else 0.39)/maxf(0.01,bounds.size[bounds.size.max_axis_index()])
+    centers[k]=bounds.get_center()
+   item.position=-(centers[k] as Vector3).rotated(Vector3.UP,heading_at(at))*float(sizes[k]);item.scale=Vector3.ONE*float(sizes[k])
+   items.append({"d":at,"side":side,"node":holder,"value":6 if k==0 else 1,"done":false})
+ world_events=Route.events(chapter,sector,total)
+ for e in world_events:
+  var mark=Node3D.new();scenery.add_child(mark);mark.position=position_at(e.d);mark.rotation.y=heading_at(e.d);e.node=mark
+  match e.kind:
+   "attack":
+    var foe=spawn_asset(Chapters.enemy_path(chapter),mark,Vector3.UP*0.18,PI,Vector3.ONE,"Alert")
+    if foe:
+     var bb=mesh_bounds(foe);foe.scale=Vector3.ONE*clampf(1.48/maxf(0.1,bb.size.x),0.38,1.8)
+     e.actor=foe
+    beacon(mark,"!",Color("#ff6460"),2.32)
+   "jump":
+    var b=material(Color("#493431"),0.54,0.14)
+    for k in [-1,0,1]:
+     var c=box_mesh(Vector3(0.68,0.41,0.45),b);mark.add_child(c);c.position=Vector3(k*0.68,0.37,0)
+     for a in [-1,1]:
+      var tape=box_mesh(Vector3(0.085,0.39,0.47),material(Color("#ffbc53"),0.45,0.1,0.85));mark.add_child(tape);tape.position=c.position+Vector3(a*0.13,0,0);tape.rotation.z=-0.42
+    beacon(mark,"▲",Color("#60ffd1"),1.42)
+   "brake":
+    signal_posts(mark,Color("#ff864b"));beacon(mark,"15",Color("#ff9757"),2.48)
+   "gate":
+    signal_posts(mark,Color("#ffd477"));beacon(mark,"◆",Color("#ffda69"),2.37)
+    var rod=box_mesh(Vector3(2.64,0.18,0.2),material(Color("#e49f50"),0.4,0.4,0.25));mark.add_child(rod);rod.position.y=0.68
+    if e.type=="rescue":
+     var bag=spawn_asset(GIFT,mark,Vector3(e.side*2.7,0.35,0),0,Vector3.ONE,"Idle")
+     if bag:bag.scale=Vector3.ONE*0.7
+ fork=Node3D.new();scenery.add_child(fork);fork.position=position_at(branch_start+2);fork.rotation.y=heading_at(branch_start+2)
+ for sign_dir in [1,-1]:
+  var stem=Node3D.new();fork.add_child(stem);stem.position=Vector3(sign_dir*2.2,0,0)
+  beacon(stem,"+" if sign_dir==1 else "◆",Color("#59f3bf") if sign_dir==1 else Color("#ffca4f"),2.5)
+  fork_signs.append(stem)
+ arch=Node3D.new();scenery.add_child(arch)
+ arch.position=position_at(total-16);arch.rotation.y=heading_at(total-16)
+ if sector<7:
+  signal_posts(arch,Color("#54fad9"))
+  warp_ring=ring(arch,1.99,0.045,Color("#5fffd7"));warp_ring.position.y=1.62
+  beacon(arch,"◆",Color("#64ffcf"),3.65)
+ else:
+  var bd=total-9.0
+  boss=spawn_asset(Chapters.boss_path(chapter),scenery,position_at(bd)+Vector3.UP*0.13,heading_at(bd)+PI,Vector3.ONE,"B%02d_Idle"%(chapter+1))
+  if boss:
+   var bb=mesh_bounds(boss);boss.scale=Vector3.ONE*clampf(4.5/maxf(0.01,bb.size.y),0.34,1.5)
+  warp_ring=ring(arch,1.84,0.062,Color("#ff7041"));warp_ring.position.y=1.55;warp_ring.hide()
 
+func ring(parent:Node3D,radius:float,width:float,col:Color)->MeshInstance3D:
+ var tor=TorusMesh.new();tor.inner_radius=radius-width;tor.outer_radius=radius+width;tor.rings=32;tor.ring_segments=7
+ var o=MeshInstance3D.new();o.mesh=tor;o.rotation.x=PI/2;parent.add_child(o)
+ o.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;o.material_override=material(col,0.42,0.2,1.35)
+ return o
+func signal_posts(anchor:Node3D,color:Color)->void:
+ var iron=material(Color("#204456"),0.45,0.56)
+ var brass=material(Color("#cd9147"),0.32,0.6)
+ for side in [-1,1]:
+  for part in [[0.38,0.45,0.2,iron],[0.2,2.1,1.1,iron],[0.32,0.12,1.88,brass],[0.29,0.4,2.14,material(color,0.34,0.2,1.25)],[0.39,0.11,2.39,brass]]:
+   var m=box_mesh(Vector3(part[0],part[1],part[0]),part[3]);anchor.add_child(m);m.position=Vector3(1.48*side,part[2],0)
+func beacon(anchor:Node3D,icon:String,color:Color,y:float)->void:
+ var l=Label3D.new();anchor.add_child(l);l.text=icon;l.position.y=y;l.pixel_size=0.011;l.font_size=64;l.modulate=color;l.outline_size=13;l.outline_modulate=Color("#101a28");l.billboard=BaseMaterial3D.BILLBOARD_ENABLED;l.shaded=false;l.double_sided=true
+func fire_at(target:Vector3)->void:
+ nim_cast=0.65
+ play_animation(nim_model,"Nim_Defensive_Attack",false)
+ var from=nim.position
+ if from.distance_to(target)<0.2:return
+ var beam_fx=Node3D.new();add_child(beam_fx)
+ beam(beam_fx,from,target,0.062,material(Color("#ebbcff"),0.4,0,2.75))
+ var tw=create_tween()
+ tw.tween_interval(0.16);tw.tween_callback(beam_fx.queue_free)
+func impact(kick:float)->void:
+ shocks=kick
+func cull(d:float)->void:
+ if absf(next_cull-d)<3.0:return
+ next_cull=d
+ for i in rail_nodes.size():
+  if not rail_nodes[i]:continue
+  var distance=float(segments[i].start)-d;rail_nodes[i].visible=distance>=-28 and distance<=158
+ for ev in world_events:
+  var distance=float(ev.d)-d
+  var on=not ev.done and distance>=-5.0 and distance<86
+  ev.node.visible=on
+  ev.node.process_mode=Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+ for it in items:
+  it.node.process_mode=Node.PROCESS_MODE_INHERIT if absf(float(it.d)-d)<64 and not it.done else Node.PROCESS_MODE_DISABLED
+ branch_mesh.visible=absf(d-branch_start)<109
+ fork.visible=absf(d-branch_start)<69 and d<branch_start+1
+ arch.visible=total-d<124.0
+ if is_instance_valid(boss):boss.visible=total-d<130.0
 func burst(at:Vector3,enabled:bool)->void:
  if not enabled:return
  flash.position=at+Vector3.UP*0.7;flash.light_energy=3.0;burst_timer=0.3
@@ -327,39 +349,74 @@ func update_scene(d:float,v:float,dt:float,on_foot:bool,offset:float,jump:float,
  time+=dt
  if not is_instance_valid(wagon):return
  var base=position_at(d);var heading=heading_at(d)
- wagon.position=base+right_at(d)*offset+Vector3.UP*(0.14+jump+sin(time*8.0)*minf(v*0.002,0.025))
- wagon.rotation.y=heading
+ wagon.position=base+right_at(d)*offset+Vector3.UP*(0.16+(0.0 if on_foot else jump)+sin(time*8.0)*minf(v*0.002,0.025))
+ var ahead=position_at(d+1.25)-position_at(d-1.25)
+ if absf(offset)>0.01:
+  ahead+=right_at(d)*(bypass(d+1.25,signi(roundi(offset*200)))-bypass(d-1.25,signi(roundi(offset*200))))
+ wagon.rotation=Vector3(-atan2(ahead.y,Vector2(ahead.x,ahead.z).length()),atan2(ahead.x,ahead.z),0.0)
  wagon.rotation.z=lerpf(wagon.rotation.z,-sin(time*2.4)*minf(v*0.0015,0.02),minf(dt*4,1))
+ var inverted=loop.contains(d)
+ if inverted:
+  wagon.basis=loop.frame(d)
+  wagon.position=loop.point(d)+wagon.basis.y*0.16
  hero.visible=not on_foot;foot_model.visible=on_foot
  if on_foot:
   var fp=position_at(foot_d)+right_at(foot_d)*foot_side;fp.y=maxf(ground_y(foot_d,foot_side),position_at(foot_d).y)+jump
   foot_model.position=fp;foot_model.rotation.y=heading_at(foot_d)
  else:
   play_animation(kovi_model,"Kovi_Drive_Wagon" if v>0.15 else "Kovi_Idle_Breathe")
- play_animation(wagon_model,"Sillage_Roll_Cruise" if v>1.0 else "Sillage_Idle")
+ play_animation(wagon_model,"Sillage_Brake" if brake_fx and v>0.5 else "Sillage_Roll_Fast" if v>10 else "Sillage_Roll_Cruise" if v>1.0 else "Sillage_Idle")
  var focus=foot_model.position if on_foot else wagon.position
  if is_instance_valid(fauna):fauna.tick(dt,focus,foot_d if on_foot else d,graphic_profile)
  # Independent companion with changing orbit, inspection and occasional resting on wagon.
- var phase=fmod(time,26.0);var target=focus+right_at(d)*(0.9+sin(time*0.47)*0.6)+Vector3.UP*(1.0+sin(time*2.1)*0.14)+Vector3(0,0,cos(time*0.43)*1.7).rotated(Vector3.UP,heading)
+ var phase=fmod(time,26.0);var target=focus+right_at(d)*(0.96+sin(time*0.47)*0.31)+Vector3.UP*(1.0+sin(time*2.1)*0.14)+Vector3(0,0,0.88+cos(time*0.43)*1.10).rotated(Vector3.UP,heading)
  if phase>21 and not on_foot:target=wagon.position+Vector3(0.14,0.65,-0.28).rotated(Vector3.UP,heading)
  if camera_first:nim.position=target
  else:nim.position=nim.position.lerp(target,1.0-exp(-dt*3.4))
- nim.rotation.y=heading+sin(time*0.6)*0.6;nim_light.light_energy=1.3+sin(time*2.6)*0.34
- play_animation(nim_model,"Nim_Rest" if phase>21 else "Nim_Fly_Forward")
- for en in enemies:
-  if not en.done and is_instance_valid(en.node):
-   var ed=float(en.d);var side=2.1+sin(time*0.8+ed)*0.8
-   en.node.position=position_at(ed)+right_at(ed)*side+Vector3.UP*0.12
- # Never allow uncollected props between the navigation camera and Sillage to dominate framing.
- var view_d=foot_d if on_foot else d
+ nim.rotation.y=heading+sin(time*0.6)*0.6
+ if inverted:
+  nim.position=focus+wagon.basis*Vector3(1.05,1.14+sin(time*2.0)*0.14,0.68)
+  nim.basis=wagon.basis
+ else:nim.rotation=Vector3(0,heading+sin(time*0.6)*0.6,0)
+ nim_light.light_energy=1.3+sin(time*2.6)*0.34
+ nim_cast=maxf(0.0,nim_cast-dt)
+ if nim_cast==0.0:play_animation(nim_model,"Nim_Rest" if phase>21 else "Nim_Fly_Forward")
+
+ var vd=foot_d if on_foot else d
+ cull(vd);biome.tick(dt,vd)
+ for en in world_events:
+  if en.done or not en.node.visible or not en.has("actor"):continue
+  var ed=float(en.d)-vd
+  var foe:Node3D=en.actor
+  foe.position.x=sin(time*2.1+en.d)*clampf((ed-2)/18.0,0.0,1.0)*1.3
+  foe.position.z=sin(time*1.6)*0.25
+  play_animation(foe,"Attack" if ed<7 else "Alert" if ed<24 else "Patrol")
  for it in items:
-  if is_instance_valid(it.node):
-   it.node.visible=not it.done and (on_foot or float(it.d)>=view_d-0.8 or float(it.d)<view_d-8.0)
- var desired=focus+Vector3(0,2.85,-5.7).rotated(Vector3.UP,heading)
- if on_foot:desired=focus+Vector3(0,2.0,-3.3).rotated(Vector3.UP,heading)
+  if it.done:continue
+  var rel=float(it.d)-vd
+  it.node.visible=rel>-0.56 and rel<59.0
+  if it.node.visible:it.node.rotation.y=sin(it.d*3+time)*0.28
+ var target_yaw=heading_at(vd+1.4)
+ var direct=Vector3(0,0,1).rotated(Vector3.UP,target_yaw)
+ var uphill=clampf((position_at(vd+5).y-position_at(vd-3).y)/8.0,-0.2,0.2)
+ var stable=focus-Vector3.UP*(jump*0.64)
+ var desired=stable-direct*(4.85+v*0.032)+Vector3.UP*(2.36-3.1*uphill)
+ if on_foot:desired=stable-direct*3.4+Vector3.UP*1.98
  if camera_first:camera.position=desired;camera_first=false
- else:camera.position=camera.position.lerp(desired,1.0-exp(-dt*6.0))
- camera.look_at(focus+Vector3.UP*0.65+Vector3(0,0,2.2).rotated(Vector3.UP,heading),Vector3.UP)
+ else:camera.position=camera.position.lerp(desired,1.0-exp(-dt*9.5))
+ var aim=stable+direct*3.15+Vector3.UP*(0.78+uphill*3.1)
+ if is_instance_valid(boss) and total-d<38:aim.y+=(1.0-smoothstep(19.0,38.0,total-d))*0.69
+ camera.look_at(aim,Vector3.UP)
+ if inverted:
+  # Le repère local reste continu aux deux tangentes verticales.
+  var frame=wagon.basis
+  camera.position=focus+frame*Vector3(0,2.52,-5.24)
+  camera.look_at(focus+frame*Vector3(0,0.89,2.1),frame.y)
+ var target_fov=65.0 if inverted else 59.0+v*0.32
+ camera.fov=lerpf(camera.fov,target_fov,minf(1,dt*3))
+ shocks=maxf(0.0,shocks-dt*2.4)
+ camera.h_offset=0 if reduced else shocks*0.095*sin(time*59.0)
+ camera.v_offset=0 if reduced else shocks*0.081*cos(time*68.2)
  if burst_timer>0:
   burst_timer-=dt;flash.light_energy=maxf(0,burst_timer*8)
  else:flash.light_energy=0
