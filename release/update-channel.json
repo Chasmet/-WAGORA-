@@ -2,13 +2,15 @@
   "schema": 1,
   "package_name": "com.sync30.wagora",
   "channel": "direct-test",
-  "available": false,
-  "version_code": 2,
-  "version_name": "0.1.1",
-  "apk_url": null,
-  "apk_sha256": "767eda6c6a123339224a78a807b416c1fce89ed94f06762be6af2e347d16e3d9",
-  "apk_size_bytes": 132922583,
+  "available": true,
+  "version_code": 4,
+  "version_name": "0.2.0",
+  "apk_url": "https://github.com/Chasmet/-WAGORA-/releases/download/v0.2.0/WAGORA-0.2.0-arm64.apk",
+  "apk_sha256": "d7474c2c99f7e06166ecea2507df1e39d77f530f39c6e08f8064c14fc7a7825d",
+  "apk_size_bytes": 135775054,
   "signer_sha256": "0b861b4f30c6ef92b9a4da7c8dc245ec9cc05152f6a481377a3ad0e8b96c4a67",
-  "status": "signed_install_fix_not_published",
-  "release_api": "https://api.github.com/repos/Chasmet/-WAGORA-/releases/latest"
+  "status": "published_signed_test",
+  "release_api": "https://api.github.com/repos/Chasmet/-WAGORA-/releases/latest",
+  "release_tag": "v0.2.0",
+  "release_url": "https://github.com/Chasmet/-WAGORA-/releases/tag/v0.2.0"
 }
