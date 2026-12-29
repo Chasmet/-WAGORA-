@@ -57,3 +57,7 @@ Clé PKCS#12 dédiée RSA 3072 créée et test de signature cryptographique réu
 
 ## Synchronisation exhaustive CHK — 29 décembre 2026
 47 fichiers GLB distincts vérifiés par empreinte Git : 40 actifs (404 clips), 5 anciennes versions V1 et 2 variantes de commandants non validées. 146 736 484 octets au total. Le fichier du Sillage présent deux fois dans CHK n'a qu'une entrée dans Git. Les deux variantes sont importées directement de CHK dans `assets/glb/council/alternatives/`, avec les noms d'origine et tailles contrôlées ; aucun test Godot de ces deux variantes ni remplacement des V2. Ne pas les inclure dans les modèles actifs avant validation.
+
+
+## Lot 02 — 29 décembre 2026
+50 GLB supplémentaires : 30 rails (10 × droit, courbe, rampe), dix gares et dix panoramas animés. 20 animations, 332 084 triangles et 29 071 176 octets. Total : 90 ressources actives, 424 clips actifs ; 97 GLB distincts avec cinq V1 et deux variantes commandants. Les rails ont un écartement proposé de 1,10 m et des jonctions documentées. Recette Godot 4.8 : 50/50 imports, 20/20 clips, 10 démonstrations et déclenchements d'effets sans erreur. Les décors sont des bases stylisées ; textures, collisions des courbes/rampes, destruction persistante, IA, audio, LOD et rendu Android final restent à réaliser. Voir `docs/WORLDS_LOT02.md`, `assets/glb/worlds/`, `qa/worlds/`.

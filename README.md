@@ -3,7 +3,7 @@
 Jeu d’aventure 3D original de Sync 30 Numérique pour Android (portrait 9:16). Le wagon explorable et personnalisable est le cœur du jeu. L’écran de jeu est séparé du panneau des commandes, selon le principe validé pour VELUMI.
 
 ## État
-Préproduction narrative et technique — 29 décembre 2026. 40 GLB actifs originaux (404 clips) et cinq anciennes versions du Conseil archivées. Les 20 nouveaux objets et ennemis sont testés en recette isolée. Aucun jeu complet jouable, APK ou AAB n’est encore produit. La clé de signature dédiée existe dans le stockage privé CHK ; aucun secret dans GitHub. Le canal de mise à jour est préparé mais inactif.
+Préproduction narrative et technique — 29 décembre 2026. 90 GLB actifs originaux (424 clips), 5 anciennes versions V1 et 2 variantes commandants. Le kit de dix mondes est importé et testé en recette isolée. Aucun jeu complet jouable, APK ou AAB n’est encore produit. La clé de signature dédiée existe dans le stockage privé CHK ; aucun secret dans GitHub. Canal de mise à jour inactif.
 
 ## Navigation
 - `docs/BIBLE_NARRATIVE.md` : univers, personnages, campagne et fins (spoilers).
@@ -34,3 +34,7 @@ Les cinq doyens V2 et les deux GLB de l'Élytron sont dans assets/glb/council/ e
 
 ## Synchronisation exhaustive CHK — 29 décembre 2026
 47 fichiers GLB distincts vérifiés par empreinte Git : 40 actifs (404 clips), 5 anciennes versions V1 et 2 variantes de commandants non validées. 146 736 484 octets au total. Le fichier du Sillage présent deux fois dans CHK n'a qu'une entrée dans Git. Les deux variantes sont importées directement de CHK dans `assets/glb/council/alternatives/`, avec les noms d'origine et tailles contrôlées ; aucun test Godot de ces deux variantes ni remplacement des V2. Ne pas les inclure dans les modèles actifs avant validation.
+
+
+## Lot 02 — 29 décembre 2026
+50 GLB supplémentaires : 30 rails (10 × droit, courbe, rampe), dix gares et dix panoramas animés. 20 animations, 332 084 triangles et 29 071 176 octets. Total : 90 ressources actives, 424 clips actifs ; 97 GLB distincts avec cinq V1 et deux variantes commandants. Les rails ont un écartement proposé de 1,10 m et des jonctions documentées. Recette Godot 4.8 : 50/50 imports, 20/20 clips, 10 démonstrations et déclenchements d'effets sans erreur. Les décors sont des bases stylisées ; textures, collisions des courbes/rampes, destruction persistante, IA, audio, LOD et rendu Android final restent à réaliser. Voir `docs/WORLDS_LOT02.md`, `assets/glb/worlds/`, `qa/worlds/`.
