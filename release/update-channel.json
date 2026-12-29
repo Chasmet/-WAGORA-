@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "package_name": "com.sync30.wagora",
+  "channel": "direct-test",
+  "available": false,
+  "version_code": 0,
+  "version_name": null,
+  "apk_url": null,
+  "apk_sha256": null,
+  "apk_size_bytes": null,
+  "signer_sha256": "0b861b4f30c6ef92b9a4da7c8dc245ec9cc05152f6a481377a3ad0e8b96c4a67",
+  "status": "preproduction_no_apk"
+}

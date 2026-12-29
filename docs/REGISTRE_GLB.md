@@ -1,5 +1,5 @@
 # Catalogue GLB prévisionnel — WAGORA
-Vingt assets uniques animés (Kovi, Nim, Sillage, dix boss, cinq membres du Conseil et deux ressources Élytron) ont été produits et importés dans Godot 4.8 ; cinq révisions V2 du Conseil s'ajoutent aux variantes V1, sans créer de nouvelles identités. Les autres restent à créer. Chaque modèle est original ; les chiffres sont des objectifs de production, non des fichiers existants. Un lot peut contenir des variantes partageant matériaux/squelette. Modèles par priorité : P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
+Au 29 décembre 2026 : 40 GLB actifs originaux, 404 clips, et cinq versions V1 historiques des doyens. Les autres ressources du catalogue prévisionnel restent à créer. Chaque modèle est original ; les chiffres de la cible sont des objectifs et non des fichiers existants. P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
@@ -49,3 +49,7 @@ Cinq GLB Veyran, Dorian Vale, Sareth, Odran et Malken, 100 animations, 230 artic
 
 ## Élytron et doyens V2 — 28 décembre 2026
 Cinq versions V2 des mêmes doyens (V1 conservées en archive) et deux nouveaux modèles originaux : vaisseau Élytron (105652 triangles, 4 clips) et salle du Conseil (57144 triangles, 2 clips). 20 assets uniques au registre, 25 fichiers GLB avec les variantes V1. La recette Élytron charge les sept GLB, échantillonne les six mouvements du décor et les 100 clips des cinq doyens, contrôle 230 os, 50 morphs et cinq points orientés vers la table : 0 erreur. Voir docs/ELYTRON_GLB.md, assets/glb/council/manifest-v2.json, assets/glb/orbital/manifest.json et qa/glb_elytron/. Le jeu complet, la Terre en arrière-plan, les dialogues, le lipsync et les tests Android restent à réaliser.
+
+
+## Lot 01 — 29 décembre 2026
+10 objets récupérables (31 clips) et 10 ennemis ordinaires (80 clips), soit 20 nouveaux GLB et 111 clips. 61 100 triangles, 146 os et 4 658 324 octets au total. Recette d'import et de lecture des clips Godot réussie. Les collisions, récompenses, IA et intégration dans le jeu restent à réaliser. Voir `assets/glb/collectibles/manifest.json`, `assets/glb/enemies/manifest.json` et `qa/lot01/`.
