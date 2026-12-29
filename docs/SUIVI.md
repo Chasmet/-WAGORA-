@@ -61,3 +61,7 @@ Clé PKCS#12 dédiée RSA 3072 créée et test de signature cryptographique réu
 
 ## Lot 02 — 29 décembre 2026
 50 GLB supplémentaires : 30 rails (10 × droit, courbe, rampe), dix gares et dix panoramas animés. 20 animations, 332 084 triangles et 29 071 176 octets. Total : 90 ressources actives, 424 clips actifs ; 97 GLB distincts avec cinq V1 et deux variantes commandants. Les rails ont un écartement proposé de 1,10 m et des jonctions documentées. Recette Godot 4.8 : 50/50 imports, 20/20 clips, 10 démonstrations et déclenchements d'effets sans erreur. Les décors sont des bases stylisées ; textures, collisions des courbes/rampes, destruction persistante, IA, audio, LOD et rendu Android final restent à réaliser. Voir `docs/WORLDS_LOT02.md`, `assets/glb/worlds/`, `qa/worlds/`.
+
+
+### Identité et interface V1 — 29/12/2026
+Logo transparent, deux illustrations et trois maquettes portrait créés. Accueil Continuer / Nouvelle partie / Sauvegardes / Réglages, dashboard conduite séparé de la vue 3D (~62/38). Profil Ultra et optimisation Android adaptative : objectifs, pas de performance mesurée. Six PNG et prototype HTML dans assets/ui ; cahier docs/UI_V1.md. Maquettes illustrées, pas captures moteur. JS syntaxe vérifiée ; tests interactifs navigateur et Godot restant à faire. Anciens GLB conservés : 97 uniques, 90 actifs, 424 clips. PDF maître V1.3 prévu. Prochain : trajet pilote Verrebois 3D, intégration UI, conduite, Nim et QA Android.
