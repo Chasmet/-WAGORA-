@@ -1,5 +1,5 @@
 # Catalogue GLB prévisionnel — WAGORA
-Au 29 décembre 2026 : 90 GLB actifs originaux, 424 clips, cinq versions V1 historiques et deux variantes du Conseil non validées. Les autres ressources du catalogue prévisionnel restent à créer. Chaque modèle est original ; les chiffres de la cible sont des objectifs et non des fichiers existants. P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
+Au 29 décembre 2026 après le lot 03 : 110 GLB actifs originaux, 564 clips, cinq versions V1 historiques et deux variantes du Conseil non validées. Les autres ressources du catalogue prévisionnel restent à créer. Chaque modèle est original ; les chiffres de la cible sont des objectifs et non des fichiers existants. P0 jouabilité verticale, P1 campagne, P2 variations et enrichissement.
 
 | Catégorie | Quantité cible | Exemples |
 |---|---:|---|
@@ -60,3 +60,31 @@ Cinq versions V2 des mêmes doyens (V1 conservées en archive) et deux nouveaux 
 
 ## Lot 02 — 29 décembre 2026
 50 GLB supplémentaires : 30 rails (10 × droit, courbe, rampe), dix gares et dix panoramas animés. 20 animations, 332 084 triangles et 29 071 176 octets. Total : 90 ressources actives, 424 clips actifs ; 97 GLB distincts avec cinq V1 et deux variantes commandants. Les rails ont un écartement proposé de 1,10 m et des jonctions documentées. Recette Godot 4.8 : 50/50 imports, 20/20 clips, 10 démonstrations et déclenchements d'effets sans erreur. Les décors sont des bases stylisées ; textures, collisions des courbes/rampes, destruction persistante, IA, audio, LOD et rendu Android final restent à réaliser. Voir `docs/WORLDS_LOT02.md`, `assets/glb/worlds/`, `qa/worlds/`.
+
+
+## Lot 03 - Faune vivante (20 GLB, 140 clips)
+
+| ID | Chapitre | Espèce | Habitat | Lumineuse | Chemin GLB |
+|---|---:|---|---|---|---|
+| F01A | 1 | Lumeole | air | Oui | `assets/glb/fauna/CH01-Premier-Sillage/WAGORA-F01A-Lumeole-animated.glb` |
+| F01B | 1 | Sylvapin | ground | Non | `assets/glb/fauna/CH01-Premier-Sillage/WAGORA-F01B-Sylvapin-animated.glb` |
+| F02A | 2 | Floreclat | ground | Oui | `assets/glb/fauna/CH02-Foret-des-Geants/WAGORA-F02A-Floreclat-animated.glb` |
+| F02B | 2 | Branchecorne | ground | Non | `assets/glb/fauna/CH02-Foret-des-Geants/WAGORA-F02B-Branchecorne-animated.glb` |
+| F03A | 3 | Prismelle | air | Oui | `assets/glb/fauna/CH03-Mines-aux-Echos/WAGORA-F03A-Prismelle-animated.glb` |
+| F03B | 3 | Rochelin | ground | Non | `assets/glb/fauna/CH03-Mines-aux-Echos/WAGORA-F03B-Rochelin-animated.glb` |
+| F04A | 4 | Braisevoile | air | Oui | `assets/glb/fauna/CH04-Mer-de-Cendres/WAGORA-F04A-Braisevoile-animated.glb` |
+| F04B | 4 | Basaltrille | ground | Non | `assets/glb/fauna/CH04-Mer-de-Cendres/WAGORA-F04B-Basaltrille-animated.glb` |
+| F05A | 5 | Aqualune | air | Oui | `assets/glb/fauna/CH05-Iles-de-Verre/WAGORA-F05A-Aqualune-animated.glb` |
+| F05B | 5 | Nacrilon | ground | Non | `assets/glb/fauna/CH05-Iles-de-Verre/WAGORA-F05B-Nacrilon-animated.glb` |
+| F06A | 6 | Givrelle | air | Oui | `assets/glb/fauna/CH06-Montagnes-du-Souffle/WAGORA-F06A-Givrelle-animated.glb` |
+| F06B | 6 | Cornigivre | ground | Non | `assets/glb/fauna/CH06-Montagnes-du-Souffle/WAGORA-F06B-Cornigivre-animated.glb` |
+| F07A | 7 | Celestelle | air | Oui | `assets/glb/fauna/CH07-Cite-Suspendue/WAGORA-F07A-Celestelle-animated.glb` |
+| F07B | 7 | Aeroroc | air | Non | `assets/glb/fauna/CH07-Cite-Suspendue/WAGORA-F07B-Aeroroc-animated.glb` |
+| F08A | 8 | Luciforge | ground | Oui | `assets/glb/fauna/CH08-Fabrique-du-Silence/WAGORA-F08A-Luciforge-animated.glb` |
+| F08B | 8 | Ferrimule | ground | Non | `assets/glb/fauna/CH08-Fabrique-du-Silence/WAGORA-F08B-Ferrimule-animated.glb` |
+| F09A | 9 | Ombrelin | air | Oui | `assets/glb/fauna/CH09-Route-Perdue/WAGORA-F09A-Ombrelin-animated.glb` |
+| F09B | 9 | Ruinoc | ground | Non | `assets/glb/fauna/CH09-Route-Perdue/WAGORA-F09B-Ruinoc-animated.glb` |
+| F10A | 10 | Nacrelide | air | Oui | `assets/glb/fauna/CH10-Au-dela-Horizon/WAGORA-F10A-Nacrelide-animated.glb` |
+| F10B | 10 | Orbivelle | air | Non | `assets/glb/fauna/CH10-Au-dela-Horizon/WAGORA-F10B-Orbivelle-animated.glb` |
+
+Total : 117 GLB uniques en comptant les 7 historiques/variantes. 110 actifs, 564 clips. Les 173 ressources prévisionnelles sont une cible flexible, soit environ 63 encore à produire.

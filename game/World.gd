@@ -1,5 +1,7 @@
 extends Node3D
 const Chapters=preload("res://game/Chapters.gd")
+const FaunaLife=preload("res://game/FaunaLife.gd")
+var fauna
 const HERO="res://assets/glb/characters/WAGORA-Kovi-animated.glb"
 const WAGON="res://assets/glb/wagons/WAGORA-Sillage-animated.glb"
 const NIM="res://assets/glb/creatures/WAGORA-Nim-animated.glb"
@@ -79,6 +81,7 @@ func create(ch:int,quality:int=0)->void:
  build_land()
  build_scenery()
  spawn_entities()
+ fauna=FaunaLife.new();fauna.name="FauneVivante";add_child(fauna);fauna.populate(self,chapter,total,graphic_profile)
  camera=Camera3D.new();camera.fov=65;camera.near=0.06;camera.far=240
  add_child(camera);camera.current=true
  update_scene(3.0,0.0,0.0,false,0.0,0.0,1.0,0.0,true)
@@ -318,6 +321,7 @@ func update_scene(d:float,v:float,dt:float,on_foot:bool,offset:float,jump:float,
   play_animation(kovi_model,"Kovi_Drive_Wagon" if v>0.15 else "Kovi_Idle_Breathe")
  play_animation(wagon_model,"Sillage_Roll_Cruise" if v>1.0 else "Sillage_Idle")
  var focus=foot_model.position if on_foot else wagon.position
+ if is_instance_valid(fauna):fauna.tick(dt,focus,foot_d if on_foot else d,graphic_profile)
  # Independent companion with changing orbit, inspection and occasional resting on wagon.
  var phase=fmod(time,26.0);var target=focus+right_at(d)*(0.9+sin(time*0.47)*0.6)+Vector3.UP*(1.0+sin(time*2.1)*0.14)+Vector3(0,0,cos(time*0.43)*1.7).rotated(Vector3.UP,heading)
  if phase>21 and not on_foot:target=wagon.position+Vector3(0.14,0.65,-0.28).rotated(Vector3.UP,heading)
@@ -342,3 +346,4 @@ func set_graphics(profile:int)->void:
  graphic_profile=profile
  if is_instance_valid(sun):sun.shadow_enabled=profile<3;sun.directional_shadow_max_distance=75 if profile==0 else 38
  if is_instance_valid(env):env.environment.glow_enabled=profile<2
+
